@@ -302,6 +302,8 @@ def ensure_wav(wav_name: str) -> str | None:
     # blob 是 Wwise 自定义 WAVE（fmt tag=0xFFFF / Custom Vorbis），
     # ffmpeg 无解码器，必须用 vgmstream-cli 转成标准 PCM WAV。
     vgm = _vgmstream_cli()
+    # 实时解包结果落到临时缓存（之前这里漏了 cached 的定义）
+    cached = os.path.join(temp_root(), bank, f"{mid}.wav")
     os.makedirs(os.path.dirname(cached), exist_ok=True)
     raw_tmp = cached + ".wem"
     with open(raw_tmp, "wb") as fh:
