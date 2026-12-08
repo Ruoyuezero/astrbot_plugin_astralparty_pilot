@@ -785,7 +785,7 @@
  },
  {
   "name": "甜点旗帜",
-  "quality": "",
+  "quality": "金",
   "faction": "魔法学院专属",
   "no": "50102",
   "icon": "UT_Relic_50102.png",
@@ -793,7 +793,7 @@
  },
  {
   "name": "剑盾挂坠",
-  "quality": "",
+  "quality": "金",
   "faction": "魔法学院专属",
   "no": "50103",
   "icon": "UT_Relic_50103.png",
