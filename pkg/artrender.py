@@ -557,22 +557,23 @@ def render_hero_list(out_path: str, cols: int = 6) -> str:
 
 
 def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
-    W, PAD = 640, 28
+    """角色卡：左栏立绘、右栏说明（两栏布局，避免长条形）。"""
+    PAD = 28
+    LW = 430                      # 左栏立绘宽度
+    RW = 584                      # 右栏正文宽度（与旧版正文宽度一致，换行不变）
+    W = PAD + LW + PAD + RW + 2 * PAD
+
     portrait = None
     for sfx, path in artlib.hero_portraits(hero["id"]):
         if sfx == "":
             portrait = path
             break
 
-    img_h = 0
-    img = None
-    if portrait:
-        img = _open(portrait)
+    img = _open(portrait) if portrait else None
     if img:
-        img = _fit(img, W - 2 * 10, 820)
-        img_h = img.height + 14
+        img = _fit(img, LW, 1400)
 
-    blocks = Blocks(W, PAD, 0)
+    blocks = Blocks(RW + 2 * PAD, PAD, 0)
 
     # 标题
     blocks.y = PAD
@@ -631,7 +632,7 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
     skins = hero.get("skins") or []
     if skins:
         blocks.heading("皮肤")
-        f17, fq, room = _font(17), _font(15, True), W - 2 * PAD
+        f17, fq, room = _font(17), _font(15, True), RW
         # 按整套皮肤换行，避免把「04 球队经理」从中间劈开
         rows: list[list[tuple]] = []
         cur: list[tuple] = []
@@ -692,22 +693,22 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
         blocks.text("“" + hero["quote"] + "”", _font(16), MUTE, line_h=27)
 
     panel_h = blocks.y + PAD
-    total_h = img_h + panel_h
+    total_h = max(panel_h, (img.height + 2 * PAD) if img else 0, 420)
 
     canvas = Image.new("RGB", (W, total_h), BG)
     draw = ImageDraw.Draw(canvas)
+
+    # 左栏：立绘（垂直居中）
     if img:
-        canvas.paste(img, ((W - img.width) // 2, 0), img)
+        canvas.paste(img, (PAD + (LW - img.width) // 2,
+                           max(PAD, (total_h - img.height) // 2)), img)
 
-    panel_top = img_h
-    draw.rectangle([0, panel_top, W, total_h], fill=PANEL_BG)
-    draw.line([0, panel_top, W, panel_top], fill=RULE)
-
-    # 把块整体下移
-    shift = panel_top
-    moved = Blocks(W, PAD, panel_top + PAD)
-    for kind, s, font, color, x, y, h in blocks.items:
-        moved.items.append((kind, s, font, color, x, y + shift, h))
+    # 右栏：说明面板
+    px = PAD + LW + PAD
+    draw.rectangle([px, 0, W - PAD // 2, total_h], fill=PANEL_BG, outline=RULE)
+    moved = Blocks(RW + 2 * PAD, PAD, 0)
+    for kind, s_, font, color, x, y, h in blocks.items:
+        moved.items.append((kind, s_, font, color, x + px, y, h))
     moved.draw(canvas, draw)
 
     canvas.save(out_path, "PNG")
