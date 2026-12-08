@@ -200,14 +200,6 @@
   "note": ""
  },
  {
-  "no": "30204",
-  "name": "海盗偷袭",
-  "effect": "随机地块生成2只鲨鱼海盗",
-  "flavor": "",
-  "mode": "PVE",
-  "note": ""
- },
- {
   "no": "30205",
   "name": "天降神兵",
   "effect": "进度-1",
@@ -221,6 +213,54 @@
   "effect": "生命值最低的角色恢复4点生命值，生命值最高的角色受到4点伤害",
   "flavor": "",
   "mode": "PVE",
+  "note": ""
+ },
+ {
+  "no": "31001",
+  "name": "小怪兽登陆",
+  "effect": "",
+  "flavor": "",
+  "mode": "",
+  "note": ""
+ },
+ {
+  "no": "31002",
+  "name": "浣熊出没",
+  "effect": "",
+  "flavor": "",
+  "mode": "PVE",
+  "note": ""
+ },
+ {
+  "no": "31003",
+  "name": "列车通过",
+  "effect": "",
+  "flavor": "",
+  "mode": "PVP",
+  "note": ""
+ },
+ {
+  "no": "31004",
+  "name": "祭典团串",
+  "effect": "",
+  "flavor": "",
+  "mode": "PVP",
+  "note": ""
+ },
+ {
+  "no": "31005",
+  "name": "全境封锁",
+  "effect": "",
+  "flavor": "",
+  "mode": "PVP",
+  "note": ""
+ },
+ {
+  "no": "31006",
+  "name": "列车通过",
+  "effect": "",
+  "flavor": "",
+  "mode": "",
   "note": ""
  }
 ]
