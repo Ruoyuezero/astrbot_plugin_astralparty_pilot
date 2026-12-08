@@ -423,12 +423,12 @@ class Blocks:
 #
 # 品质（Sapphire / Amethyst / Emerald / Platinum / Ultimate）= 皮肤稀有度，也是获取方式，
 # 游戏里就是立绘底部那条彩色绶带。标签一律保留英文原文，只按稀有度换颜色：
-#   Sapphire 商店常售 / Amethyst 通行证·活动·联动 / Emerald 通行证
+#   Sapphire 商店常售 / Amethyst 活动·联动 / Emerald 通行证
 #   Platinum 限时直购 / Ultimate 限时且带额外战斗特效（背景、音乐）
 #   羁绊皮肤（Max）不设品质，满羁绊免费解锁
 QUALITY_GET = {
     "Sapphire": "商店常售·活动任务",
-    "Amethyst": "通行证·活动·联动",
+    "Amethyst": "活动·联动",
     "Emerald": "通行证",
     "Platinum": "限时直购",
     "Ultimate": "限时·带战斗特效",
