@@ -663,8 +663,10 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
             else:
                 blocks.text("", _font(18), BODY, line_h=30, indent=8)
 
-    # 皮肤（品质标签保留英文，按稀有度上色）
-    skins = hero.get("skins") or []
+    # 皮肤（品质标签保留英文，按稀有度上色；顺序同样按稀有度升序，最高在最后）
+    skins = sorted(hero.get("skins") or [],
+                   key=lambda it: (SKIN_RANK.get(_quality_tag(it.get("quality")), 0),
+                                   int(str(it.get("no") or "0").zfill(2) or 0)))
     if skins:
         blocks.heading("皮肤")
         f17, fq, room = _font(17), _serif_font(15), RW
@@ -1025,6 +1027,23 @@ def _form_meta_lines(f: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- 立绘总览 ----
+SKIN_RANK = {
+    "Sapphire": 1,
+    "Amethyst": 2,
+    "Emerald": 3,
+    "Platinum": 4,
+    "Ultimate": 5,
+}
+
+
+def _skin_rank(hero: dict, sfx: str) -> int:
+    """皮肤稀有度权重（越大越稀有），查不到算 0。"""
+    for it in (hero or {}).get("skins") or []:
+        if str(it.get("no") or "").zfill(2) == str(sfx or "").zfill(2):
+            return SKIN_RANK.get(_quality_tag(it.get("quality")), 0)
+    return 0
+
+
 def hero_skin_sets(hero: dict) -> list[tuple[str, str, str | None, str | None]]:
     """[(皮肤后缀, 标签, 局内小人路径, 立绘路径)]：原始在最前，其次 01…，最后 Max。"""
     chibi = dict(artlib.hero_chibi(hero["id"]))
@@ -1033,13 +1052,15 @@ def hero_skin_sets(hero: dict) -> list[tuple[str, str, str | None, str | None]]:
     def key(s):
         s = str(s or "")
         if s == "":
-            return (0, 0)
+            return (0, 0, 0)                       # 原始皮肤永远最前
         if s.lower() == "max":
-            return (2, 0)
+            return (2, 0, 0)                       # 羁绊皮肤永远最后
         try:
-            return (1, int(s))
+            no = int(s)
         except ValueError:
-            return (3, s)
+            return (3, 0, s)
+        # 中间：按稀有度升序（最高排最后），同稀有度按序号
+        return (1, _skin_rank(hero, s), no)
 
     out = []
     for sfx in sorted(set(chibi) | set(ports), key=key):
@@ -1050,8 +1071,11 @@ def hero_skin_sets(hero: dict) -> list[tuple[str, str, str | None, str | None]]:
 def render_hero_skins(hero: dict, out_path: str, cols: int = 3,
                       cell_w: int = 380, cell_h: int = 540) -> str:
     """皮肤总览：第一段是局内小人各皮肤（一行），第二段是立绘（一行三张）。"""
-    ports = artlib.hero_portraits(hero["id"])
-    chibis = artlib.hero_chibi(hero["id"])
+    chibi_map = dict(artlib.hero_chibi(hero["id"]))
+    port_map = dict(artlib.hero_portraits(hero["id"]))
+    order = [sfx for sfx, _lab, _c, _p in hero_skin_sets(hero)]
+    ports = [(sfx, port_map[sfx]) for sfx in order if sfx in port_map]
+    chibis = [(sfx, chibi_map[sfx]) for sfx in order if sfx in chibi_map]
     if not ports and not chibis:
         raise FileNotFoundError("没有找到该角色的立绘")
 
