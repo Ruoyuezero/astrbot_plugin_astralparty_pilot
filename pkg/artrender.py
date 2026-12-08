@@ -423,15 +423,15 @@ class Blocks:
 #
 # 品质（Sapphire / Amethyst / Emerald / Platinum / Ultimate）= 皮肤稀有度，也是获取方式，
 # 游戏里就是立绘底部那条彩色绶带。标签一律保留英文原文，只按稀有度换颜色：
-#   Sapphire 商店常售 / Amethyst 活动·联动 / Emerald 通行证
-#   Platinum 限时直购 / Ultimate 限时且带额外战斗特效（背景、音乐）
+#   Sapphire 商店常售 / Amethyst 限时活动 / Emerald 通行证
+#   Platinum 限时直购 / Ultimate 点灯皮肤（带额外战斗特效：背景、音乐）
 #   羁绊皮肤（Max）不设品质，满羁绊免费解锁
 QUALITY_GET = {
-    "Sapphire": "商店常售·活动任务",
-    "Amethyst": "活动·联动",
+    "Sapphire": "商店常售",
+    "Amethyst": "限时活动",
     "Emerald": "通行证",
     "Platinum": "限时直购",
-    "Ultimate": "限时·带战斗特效",
+    "Ultimate": "点灯皮肤·带战斗特效",
 }
 
 # 各稀有度的字色（取自游戏绶带配色，压暗到浅底上可读）
@@ -445,6 +445,41 @@ QUALITY_COLOR = {
 QUALITY_GRADIENT = {
     "Ultimate": [(44, 168, 214), (66, 190, 152), (236, 178, 68), (218, 108, 166)],
 }
+
+
+_SERIF_CACHE: dict = {}
+
+
+def _serif_font(size: int, weight: int = 600):
+    """/app map 同款衬线字体（Noto Serif SC Semibold）。
+
+    优先系统变量字体，其次插件自带的 fonts/NotoSerifSC-voice.ttf，最后退回黑体。
+    """
+    key = ("serif", size, weight)
+    if key in _SERIF_CACHE:
+        return _SERIF_CACHE[key]
+    from PIL import ImageFont
+
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    font = None
+    for path, vary in (("C:/Windows/Fonts/NotoSerifSC-VF.ttf", True),
+                       (os.path.join(here, "fonts", "NotoSerifSC-voice.ttf"), False)):
+        if not os.path.exists(path):
+            continue
+        try:
+            font = ImageFont.truetype(path, size)
+            if vary:
+                try:
+                    font.set_variation_by_name("SemiBold")
+                except Exception:      # noqa: BLE001
+                    font.set_variation_by_axes([weight])
+            break
+        except Exception:      # noqa: BLE001
+            font = None
+    if font is None:
+        font = _font(size, True)
+    _SERIF_CACHE[key] = font
+    return font
 
 
 def _quality_tag(q) -> str:
@@ -632,7 +667,7 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
     skins = hero.get("skins") or []
     if skins:
         blocks.heading("皮肤")
-        f17, fq, room = _font(17), _font(15, True), RW
+        f17, fq, room = _font(17), _serif_font(15), RW
         # 按整套皮肤换行，避免把「04 球队经理」从中间劈开
         rows: list[list[tuple]] = []
         cur: list[tuple] = []
@@ -666,7 +701,7 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
                 tips.append((q, g))
         if tips:
             # 说明行也按整套换行（英文品质名不能被劈成 Sapph／ire）
-            f14, f14b = _font(14), _font(14, True)
+            f14, f14b = _font(14), _serif_font(14)
             pre = "皮肤稀有度＝获取方式："
             rows2: list[list[tuple]] = []
             cur2: list[tuple] = [(pre, f14, MUTE)]
