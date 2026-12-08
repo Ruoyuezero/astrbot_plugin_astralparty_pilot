@@ -101,6 +101,21 @@ def resolve(arg: str) -> tuple[str, str]:
                 break
 
     if not hid or hid not in kb:
+        # 角色存在但没有语音包（如 307 二阶堂希罗 / 308 樱羽艾玛）→ 说清楚
+        try:
+            from . import kb as KB
+            heroes = KB.heroes() or {}
+            if raw.isdigit() and str(int(raw)) in heroes:
+                h = heroes[str(int(raw))]
+                return "", (f"「{h.get('name')}」在游戏里没有角色语音包"
+                            f"（当前版本未提供），所以没有语音可听～")
+            for x in heroes.values():
+                if raw in (str(x.get("name") or ""), str(x.get("title") or ""),
+                           str(x.get("jp") or "")):
+                    return "", (f"「{x.get('name')}」在游戏里没有角色语音包"
+                                f"（当前版本未提供），所以没有语音可听～")
+        except Exception:      # noqa: BLE001
+            pass
         return "", f"没找到「{raw}」这个角色的语音（可用编号如 124、或名字/别名）"
     return hid, str(kb[hid].get("name") or hid)
 
