@@ -43,11 +43,15 @@ def _groups() -> list[tuple[str, list]]:
     """
     out = []
     by_map = kb.map_events_by_map()
-    for mapname in sorted(by_map, key=lambda k: (-len(by_map[k]), k)):
+    def _order(k: str) -> tuple:
+        return (k == "未标注", -len(by_map[k]), k)   # 归属待补的排最后
+
+    for mapname in sorted(by_map, key=_order):
         items = [dict(e, kind="map") for e in by_map[mapname]]
         items = [e for e in items if has_icon(e)]      # 没有图标的不收录
         if items:
-            out.append((f"地图事件 · {mapname}", items))
+            label = "地图事件 · 其他（归属待补）" if mapname == "未标注" else f"地图事件 · {mapname}"
+        out.append((label, items))
 
     common = [dict(e, kind="card") for e in kb.events()]
     common = [e for e in common if has_icon(e)]        # 同上
