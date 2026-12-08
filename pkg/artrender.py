@@ -619,8 +619,13 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
                 blocks.field("PVE", pve, _font(18), BODY, label_color=TITLE, line_h=30)
                 blocks.field("PVP", pvp, _font(18), BODY, label_color=TITLE,
                              line_h=30, before=4)
+            elif pve or pvp:
+                # 只有一种模式：也标出来，免得看不出是 PVE 还是 PVP
+                label = "PVE" if pve else "PVP"
+                blocks.field(label, pve or pvp, _font(18), BODY,
+                             label_color=TITLE, line_h=30)
             else:
-                blocks.text(pve or pvp, _font(18), BODY, line_h=30, indent=8)
+                blocks.text("", _font(18), BODY, line_h=30, indent=8)
 
     # 皮肤（品质标签保留英文，按稀有度上色）
     skins = hero.get("skins") or []
