@@ -425,6 +425,16 @@ def _sections(entry: dict) -> list[tuple[str, list[str]]]:
         毒牙·card
         移除目标2层【金鳞】，本次攻击无法被反击；
     """
+    # 双模式（对战 / 合作挑战）：直接用 variants 里的分段，忽略按 id 拆段
+    variants = entry.get("variants") or []
+    if variants:
+        out_v = []
+        for v in variants:
+            head = str(v.get("head") or "")
+            lines = _split_lines(v.get("text") or "")
+            out_v.append((head, lines))
+        return out_v
+
     ids = [str(i) for i in (entry.get("ids") or [])]
     if not ids:
         return []
