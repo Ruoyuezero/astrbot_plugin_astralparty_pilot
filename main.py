@@ -113,9 +113,9 @@ HELP_SECTIONS = [
         ("/app land", "列出全部地块（地形 28 种 + 角色地块）"),
         ("/app land <名字|ID>", "地块卡（地形类型号或角色 ID 101~306）"),
     ]),
-    ("✨", "Buff 图鉴", [
-        ("/app buff", "列出全部 Buff（图标 + 名称）"),
-        ("/app buff <名字|ID>", "单个 Buff 详解（效果 + 来源）"),
+    ("✨", "增益图鉴", [
+        ("/app buff", "列出全部增益（图标 + 名称）"),
+        ("/app buff <名字|ID>", "单个增益详解（效果 + 来源）"),
     ]),
     ("👹", "怪物图鉴", [
         ("/app monster", "按地图分类列出全部怪物"),
@@ -1068,13 +1068,13 @@ class AstralPartyPilotPlugin(Star):
                 yield event.image_result(tmp)
             except Exception as exc:  # noqa: BLE001
                 logger.error(f"[星趴] 渲染 buff 总览失败：{exc}")
-                yield event.plain_result(f"渲染 buff 总览图出错了：{exc}")
+                yield event.plain_result(f"渲染增益总览图出错了：{exc}")
             return
 
         # 带参数：按 id 或中文名模糊匹配
         cands = BR.find_buffs(joined)
         if not cands:
-            yield event.plain_result(f"没有找到「{joined}」这个 buff 呢")
+            yield event.plain_result(f"没有找到「{joined}」这个增益呢")
             return
         if len(cands) > 1:
             # 同名多条（比如两个「金鳞」）：列出来让主人选，不默认取第一条

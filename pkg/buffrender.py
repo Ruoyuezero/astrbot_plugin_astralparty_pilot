@@ -573,7 +573,7 @@ def render_buff_list(out_path: str, cols: int = 10, thumb: int = 76) -> str:
     name_font = _font(13, False)
     id_font = _font(11, False)
 
-    draw.text((margin, margin), f"星趴 Buff 图鉴 · 共 {n} 个",
+    draw.text((margin, margin), f"星趴增益图鉴 · 共 {n} 个",
               font=title_font, fill=TITLE)
 
     y = margin + header_h
