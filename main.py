@@ -127,6 +127,8 @@ HELP_SECTIONS = [
         ("/app emoji <名字|ID>-N", "只看第 N 张表情，如 /app emoji 124-3；动态表情直接发 GIF"),
     ]),
     ("🎯", "筹码图鉴", [
+        ("/app event", "列出全部地图事件（按地图分组）"),
+        ("/app event <名字|ID>", "单条事件详情（效果 + 所属地图，如 /app event 金钱炸弹）"),
         ("/app relic", "列出全部筹码（按流派分组，图标 + 编号 + 名称）"),
         ("/app relic <名字|ID>", "单个筹码详解（品质 + 流派 + 效果，认别名）"),
     ]),
@@ -677,6 +679,10 @@ class AstralPartyPilotPlugin(Star):
             return
         if sub in ("emoji", "表情", "表情包"):
             async for result in self._app_hero_emoji(event, joined):
+                yield result
+            return
+        if sub in ("event", "events", "事件", "地图事件"):
+            async for result in self._app_event(event, joined):
                 yield result
             return
         if sub in ("relic", "relics", "筹码", "遗物"):
@@ -1760,6 +1766,59 @@ class AstralPartyPilotPlugin(Star):
         except Exception as exc:  # noqa: BLE001
             logger.error(f"[星趴] 渲染表情包失败：{exc}")
             yield event.plain_result(f"渲染「{h['name']}」的表情包出错了：{exc}")
+
+    async def _app_event(self, event: AstrMessageEvent, joined: str):
+        """/app event：地图事件与事件卡查询。
+
+        不带参数 → 按地图分组的文字清单；带名字/编号 → 该事件的效果说明。
+        """
+        q = (joined or "").strip()
+        if not q:
+            groups = KB.map_events_by_map()
+            lines = [f"🎲 地图事件共 {sum(len(v) for v in groups.values())} 条（按地图分组）", ""]
+            for mapname in sorted(groups, key=lambda k: (-len(groups[k]), k)):
+                items = groups[mapname]
+                names = "、".join(str(x.get("name") or "") for x in items)
+                lines.append(f"· {mapname}（{len(items)}）")
+                lines.append(f"  {names}")
+            lines.append("")
+            lines.append("看单条详情：/app event <名字|编号>，如 /app event 金钱炸弹")
+            yield event.plain_result("\n".join(lines))
+            return
+
+        hits = KB.event_find_all(q)
+        if not hits:
+            yield event.plain_result(
+                f"没找到「{q}」这个事件呢～\n"
+                "发 /app event 看全部地图事件清单。")
+            return
+        if len(hits) > 1:
+            names = "、".join(f"{h.get('name')}（{h.get('no')}）" for h in hits[:8])
+            yield event.plain_result(
+                f"「{q}」对应 {len(hits)} 条，用名字或编号指定吧：\n{names}")
+            return
+
+        e = hits[0]
+        lines = [f"🎲 {e.get('name')}"]
+        if e.get("kind") == "map":
+            lines.append(f"所属地图：{e.get('map') or '未知'}")
+            acts = e.get("actions") or []
+            if acts:
+                lines.append("效果：")
+                lines += [f"· {a}" for a in acts]
+            if e.get("appendix"):
+                lines.append("补充：")
+                lines += [f"· {a}" for a in e["appendix"]]
+            lines.append(f"编号：{e.get('no')}")
+        else:
+            if e.get("effect"):
+                lines.append(f"效果：{e['effect']}")
+            if e.get("flavor"):
+                lines.append(f"风味：{e['flavor']}")
+            if e.get("note"):
+                lines.append(f"备注：{e['note']}")
+            lines.append(f"编号：{e.get('no')}")
+        yield event.plain_result("\n".join(lines))
 
     async def _app_relic(self, event: AstrMessageEvent, joined: str):
         """筹码图鉴：不带参数出总览，带名字/编号出单张详情。"""

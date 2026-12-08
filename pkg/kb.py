@@ -406,6 +406,39 @@ def for_map(mapname):
     }
 
 
+def event_find_all(q) -> list[dict]:
+    """按名字 / 编号找「地图事件」和「事件卡」，返回带 kind 标记的条目。
+
+    地图事件（map_events）：有 map / actions；事件卡（events）：有 effect / flavor。
+    """
+    q = str(q).strip()
+    out = []
+    for e in map_events():
+        if _eq(e.get("name"), q) or str(e.get("no")) == q:
+            out.append(dict(e, kind="map"))
+    for e in events():
+        if _eq(e.get("name"), q) or str(e.get("no")) == q:
+            out.append(dict(e, kind="card"))
+    if out:
+        return out
+    # 模糊：名字包含
+    for e in map_events():
+        if q and q in str(e.get("name") or ""):
+            out.append(dict(e, kind="map"))
+    for e in events():
+        if q and q in str(e.get("name") or ""):
+            out.append(dict(e, kind="card"))
+    return out
+
+
+def map_events_by_map() -> dict:
+    """{地图名: [事件...]}，按地图分组（给 /app event 列表用）。"""
+    out: dict = {}
+    for e in map_events():
+        out.setdefault(str(e.get("map") or "未标注"), []).append(e)
+    return out
+
+
 def search(q, limit=20):
     """全文检索，返回 [(类型, 名字, 命中片段)]。"""
     hits, q = [], str(q)
