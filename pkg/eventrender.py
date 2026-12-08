@@ -35,6 +35,20 @@ def has_icon(e: dict) -> bool:
     return bool(p) and os.path.exists(p)
 
 
+def _map_order() -> list[str]:
+    """/app map 的地图顺序（合作挑战 → 标准对战 → 限时 → 测试，类内按场景编号）。"""
+    try:
+        from . import maprender as MR
+        names = []
+        for key in MR._ordered_scenes():
+            val = MR.WM.SCENE.get(key)
+            if val:
+                names.append(val[0])
+        return names
+    except Exception:      # noqa: BLE001
+        return []
+
+
 def _groups() -> list[tuple[str, list]]:
     """[(分组名, [事件...])]，顺序：角色限定 → 通用 PVE → 通用 PVP → 各地图事件。
 
@@ -61,9 +75,11 @@ def _groups() -> list[tuple[str, list]]:
         out.append(("角色限定事件", limited))
 
     by_map = kb.map_events_by_map()
+    order = _map_order()
+    rank = {nm: i for i, nm in enumerate(order)}
 
     def _order(k: str) -> tuple:
-        return (k == "未标注", -len(by_map[k]), k)
+        return (k == "未标注", rank.get(k, 999), -len(by_map[k]), k)
 
     for mapname in sorted(by_map, key=_order):
         items = [dict(e, kind="map") for e in by_map[mapname]]
