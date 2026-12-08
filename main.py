@@ -1774,7 +1774,7 @@ class AstralPartyPilotPlugin(Star):
         """
         q = (joined or "").strip()
         if not q:
-            groups = KB.map_events_by_map()
+            groups = kb.map_events_by_map()
             lines = [f"🎲 地图事件共 {sum(len(v) for v in groups.values())} 条（按地图分组）", ""]
             for mapname in sorted(groups, key=lambda k: (-len(groups[k]), k)):
                 items = groups[mapname]
@@ -1786,7 +1786,7 @@ class AstralPartyPilotPlugin(Star):
             yield event.plain_result("\n".join(lines))
             return
 
-        hits = KB.event_find_all(q)
+        hits = kb.event_find_all(q)
         if not hits:
             yield event.plain_result(
                 f"没找到「{q}」这个事件呢～\n"
