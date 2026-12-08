@@ -318,7 +318,10 @@ class Blocks:
                 draw.text((x, y), s, font=font, fill=color)
 
             elif kind == "r":
-                draw.line([self.pad, y, self.width - self.pad, y], fill=RULE, width=1)
+                # 两栏布局时 items 的 x 已被整体右移，横线也要跟着走，
+                # 否则会从画布最左边画起、横穿立绘
+                draw.line([x, y, x + (self.width - 2 * self.pad), y],
+                          fill=RULE, width=1)
             elif kind == "b":
                 draw.rectangle([x, y + 7, x + 6, y + 30], fill=color)
                 draw.text((x + 16, y + 3), s, font=font, fill=TITLE)
