@@ -1,24 +1,19 @@
 {
- "generated": "2026-11-12",
- "source": "游戏客户端配置表（Addressables TextAsset，2026-11-12 3.3.0） + https://wiki.biligame.com/starengine/ + 本地 STRBuff.bytes + Addressables 场景提取",
+ "generated": "2026-12-08",
+ "source": "游戏客户端配置表（Addressables TextAsset，2026-12-08 内容更新 / 客户端 3.3.0） + https://wiki.biligame.com/starengine/ + 本地 STRBuff.bytes + Addressables 场景提取",
  "counts": {
-  "cards": 73,
-  "monsters": 70,
-  "events": 32,
-  "map_events": 43,
-  "buffs": 323,
-  "states": 27,
+  "cards": 76,
+  "monsters": 73,
+  "relics": 100,
+  "heroes": 38,
   "lands": 28,
-  "maps": 21,
-  "skills": 295,
-  "relics": 93,
+  "events": 32,
+  "map_events": 45,
   "achievements": 139,
-  "hero_aliases": 62,
-  "monster_aliases": 81,
-  "relic_aliases": 69,
-  "heroes": 36,
-  "buffs_with_icon": 109,
-  "vemoji": 76
+  "buffs": 327,
+  "states": 27,
+  "skills": 9,
+  "voice_lines": 25
  },
  "files": {
   "cards": "kb/cards.json",
@@ -726,7 +721,9 @@
      "果冻护卫",
      "果冻巫师",
      "魔法茶壶",
-     "变异茶壶"
+     "变异茶壶",
+     "果冻决斗者",
+     "果冻大法师"
     ],
     "events": [
      "学院戒严！",
@@ -902,7 +899,8 @@
      "典狱长",
      "看守",
      "罪恶茶壶",
-     "大盗"
+     "大盗",
+     "潮流巫师"
     ],
     "events": [],
     "cards": [
