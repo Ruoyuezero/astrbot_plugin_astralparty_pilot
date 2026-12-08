@@ -53,12 +53,12 @@ def _groups() -> list[tuple[str, list]]:
     limited = [e for e in common if mode_of(e) == "LIMITED"]
     pve = [e for e in common if mode_of(e) == "PVE"]
     pvp = [e for e in common if mode_of(e) not in ("LIMITED", "PVE")]
-    if limited:
-        out.append(("角色限定事件", limited))
     if pve:
         out.append(("通用事件 · PVE（合作挑战）", pve))
     if pvp:
         out.append(("通用事件 · PVP（对战）", pvp))
+    if limited:
+        out.append(("角色限定事件", limited))
 
     by_map = kb.map_events_by_map()
 
