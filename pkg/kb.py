@@ -237,6 +237,9 @@ def hero_skills(hid) -> list[dict]:
     if h.get("passive"):
         out.append({"kind": "被动", "name": h["passive"], "pvp": h.get("passive_pvp", ""),
                     "pve": h.get("passive_pve", ""), "cd": ""})
+    if h.get("passive2"):
+        out.append({"kind": "被动", "name": h["passive2"], "pvp": h.get("passive2_pvp", ""),
+                    "pve": h.get("passive2_pve", ""), "cd": ""})
     if out:
         return out
     # 兜底：原始技能表（描述里带 [Astral=Buff:x] 标记，由渲染层清洗）
