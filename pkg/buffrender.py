@@ -443,8 +443,15 @@ def _sections(entry: dict) -> list[tuple[str, list[str]]]:
             buf.append(t + "；")
         return buf
 
+    labels = entry.get("labels") or {}
+
     for i in ids:
         d = rows.get(i) or {}
+        # 合并条目（同一增益的对战 / 合作挑战两版）：段头直接用 label
+        if i in labels:
+            lines = list(d.get("context") or []) or list(d.get("desc") or []) or list(fallback)
+            out.append((str(labels[i]), _sent(lines)))
+            continue
         lines = list(d.get("context") or [])
         if not lines:
             lines = list(d.get("desc") or [])

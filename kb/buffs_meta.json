@@ -12,7 +12,7 @@
   "srcs": []
  },
  {
-  "name": "不正确·对战",
+  "name": "不正确",
   "aka": [],
   "ids": [
    "3071202"
@@ -26,7 +26,7 @@
   ]
  },
  {
-  "name": "不正确·对战",
+  "name": "不正确",
   "aka": [],
   "ids": [
    "3071402"
@@ -76,24 +76,11 @@
   "srcs": []
  },
  {
-  "name": "从头开始·合作挑战",
+  "name": "从头开始",
   "aka": [],
   "ids": [
+   "3071101",
    "3071301"
-  ],
-  "icon": "buff/UT_Buff_307_1.png",
-  "icon_kind": "buff",
-  "desc": "回合开始时如果处于被击倒状态，则移除1层发动以下效果：立即恢复行动，攻击力永久+1，生命值上限永久+1，对所有怪物施加【不正确】，游戏进度-1",
-  "desc_src": "id",
-  "srcs": [
-   "二阶堂希罗"
-  ]
- },
- {
-  "name": "从头开始·对战",
-  "aka": [],
-  "ids": [
-   "3071101"
   ],
   "icon": "buff/UT_Buff_307_1.png",
   "icon_kind": "buff",
@@ -101,7 +88,11 @@
   "desc_src": "id",
   "srcs": [
    "二阶堂希罗"
-  ]
+  ],
+  "labels": {
+   "3071101": "对战（PVP）",
+   "3071301": "合作挑战（PVE）"
+  }
  },
  {
   "name": "仙酿",
@@ -130,21 +121,7 @@
   "srcs": []
  },
  {
-  "name": "仪礼剑·对战",
-  "aka": [],
-  "ids": [
-   "50100011"
-  ],
-  "icon": "relic/UT_Relic_50100.png",
-  "icon_kind": "relic",
-  "desc": "仪礼剑",
-  "desc_src": "id",
-  "srcs": [
-   "仪礼剑"
-  ]
- },
- {
-  "name": "仪礼剑·对战",
+  "name": "仪礼剑",
   "aka": [],
   "ids": [
    "5010001"
@@ -166,6 +143,18 @@
   "icon": "relic/UT_Relic_50065.png",
   "icon_kind": "relic",
   "desc": "每层使自身攻击力+1",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
+  "name": "会转向嘲讽自身的角色移动，无法攻击其他角色",
+  "aka": [],
+  "ids": [
+   "10011"
+  ],
+  "icon": "buff/UT_Buff_10011.png",
+  "icon_kind": "buff",
+  "desc": "会转向嘲讽自身的角色移动，无法攻击其他角色",
   "desc_src": "id",
   "srcs": []
  },
@@ -269,20 +258,6 @@
   "srcs": []
  },
  {
-  "name": "口袋漏了",
-  "aka": [
-   "口袋漏了"
-  ],
-  "ids": [
-   "30018011"
-  ],
-  "icon": "buff/UT_Buff_GoldDrop.png",
-  "icon_kind": "buff",
-  "desc": "所有角色下次移动后，会掉落等同于移动步数的星币。",
-  "desc_src": "manual",
-  "srcs": []
- },
- {
   "name": "嘎呜的关注",
   "aka": [],
   "ids": [
@@ -295,18 +270,6 @@
   "srcs": [
    "怪物 1071 孩子王嘎呜·我可不好惹"
   ]
- },
- {
-  "name": "嘲讽",
-  "aka": [],
-  "ids": [
-   "10011"
-  ],
-  "icon": "buff/UT_Buff_10011.png",
-  "icon_kind": "buff",
-  "desc": "会转向嘲讽自身的角色移动，无法攻击其他角色",
-  "desc_src": "id",
-  "srcs": []
  },
  {
   "name": "嘲讽",
@@ -408,21 +371,7 @@
   "srcs": []
  },
  {
-  "name": "小白鸟·对战",
-  "aka": [],
-  "ids": [
-   "50099011"
-  ],
-  "icon": "relic/UT_Relic_50099.png",
-  "icon_kind": "relic",
-  "desc": "小白鸟",
-  "desc_src": "id",
-  "srcs": [
-   "小白鸟"
-  ]
- },
- {
-  "name": "小白鸟·对战",
+  "name": "小白鸟",
   "aka": [],
   "ids": [
    "5009901"
@@ -613,6 +562,30 @@
   ]
  },
  {
+  "name": "攻击力+1，防御力+1",
+  "aka": [],
+  "ids": [
+   "10150101"
+  ],
+  "icon": "buff/UT_Buff_10150101.png",
+  "icon_kind": "buff",
+  "desc": "攻击力+1，防御力+1",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
+  "name": "攻击力+4，主动技能不再拥有范围限制",
+  "aka": [],
+  "ids": [
+   "1261204"
+  ],
+  "icon": "buff/UT_Buff_1261204.png",
+  "icon_kind": "buff",
+  "desc": "攻击力+4，主动技能不再拥有范围限制",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
   "name": "救急援助",
   "aka": [],
   "ids": [
@@ -653,15 +626,57 @@
   ]
  },
  {
-  "name": "毫无主见",
+  "name": "梦想号模型计数",
+  "aka": [
+   "累计移动点数"
+  ],
+  "ids": [
+   "1171101",
+   "5005401",
+   "50054011"
+  ],
+  "icon": "relic/UT_Relic_50054.png",
+  "icon_kind": "relic",
+  "desc": "游戏内数值计数器：显示在角色立绘上，用于记录累计数值，本身没有单独的效果说明。",
+  "desc_src": "counter",
+  "srcs": []
+ },
+ {
+  "name": "每层使自身攻击力+1",
   "aka": [],
   "ids": [
-   "1051201"
+   "10131101"
   ],
-  "icon": "buff/UT_Buff_105_Break.png",
+  "icon": "buff/UT_Buff_10131101.png",
   "icon_kind": "buff",
-  "desc": "",
-  "desc_src": "",
+  "desc": "每层使自身攻击力+1",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
+  "name": "每次受到伤害，本轮受到伤害+1",
+  "aka": [],
+  "ids": [
+   "10141101"
+  ],
+  "icon": "buff/UT_Buff_10141101.png",
+  "icon_kind": "buff",
+  "desc": "每次受到伤害，本轮受到伤害+1",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
+  "name": "毒外卖",
+  "aka": [
+   "致命病毒"
+  ],
+  "ids": [
+   "30006011"
+  ],
+  "icon": "buff/UT_Buff_Poisoned.png",
+  "icon_kind": "buff",
+  "desc": "轮次开始时，受到1点伤害",
+  "desc_src": "id",
   "srcs": []
  },
  {
@@ -797,18 +812,6 @@
   "name": "炒热气氛",
   "aka": [],
   "ids": [
-   "10150101"
-  ],
-  "icon": "buff/UT_Buff_10150101.png",
-  "icon_kind": "buff",
-  "desc": "攻击力+1，防御力+1",
-  "desc_src": "id",
-  "srcs": []
- },
- {
-  "name": "炒热气氛",
-  "aka": [],
-  "ids": [
    "101501011"
   ],
   "icon": "buff/UT_Buff_10150101.png",
@@ -873,7 +876,7 @@
   "srcs": []
  },
  {
-  "name": "甜点旗帜·对战",
+  "name": "甜点旗帜",
   "aka": [],
   "ids": [
    "5010201"
@@ -881,20 +884,6 @@
   "icon": "relic/UT_Relic_50102.png",
   "icon_kind": "relic",
   "desc": "每层使自身造成伤害+1",
-  "desc_src": "id",
-  "srcs": [
-   "甜点旗帜"
-  ]
- },
- {
-  "name": "甜点旗帜·对战",
-  "aka": [],
-  "ids": [
-   "50102011"
-  ],
-  "icon": "relic/UT_Relic_50102.png",
-  "icon_kind": "relic",
-  "desc": "甜点旗帜",
   "desc_src": "id",
   "srcs": [
    "甜点旗帜"
@@ -956,18 +945,6 @@
   "name": "真龙形态",
   "aka": [],
   "ids": [
-   "1261204"
-  ],
-  "icon": "buff/UT_Buff_1261204.png",
-  "icon_kind": "buff",
-  "desc": "攻击力+4，主动技能不再拥有范围限制",
-  "desc_src": "id",
-  "srcs": []
- },
- {
-  "name": "真龙形态",
-  "aka": [],
-  "ids": [
    "12612041",
    "60106031"
   ],
@@ -1002,23 +979,7 @@
   "srcs": []
  },
  {
-  "name": "移动充能·对战",
-  "aka": [
-   "累计移动点数"
-  ],
-  "ids": [
-   "1171101",
-   "5005401",
-   "50054011"
-  ],
-  "icon": "relic/UT_Relic_50054.png",
-  "icon_kind": "relic",
-  "desc": "游戏内数值计数器：显示在角色立绘上，用于记录累计数值，本身没有单独的效果说明。",
-  "desc_src": "counter",
-  "srcs": []
- },
- {
-  "name": "移动充能·对战",
+  "name": "移动充能",
   "aka": [],
   "ids": [
    "11711011"
@@ -1066,6 +1027,21 @@
   "srcs": []
  },
  {
+  "name": "红包",
+  "aka": [
+   "节日红包计数"
+  ],
+  "ids": [
+   "50071011",
+   "50071021"
+  ],
+  "icon": "relic/UT_Relic_50071.png",
+  "icon_kind": "relic",
+  "desc": "攻击力+2，移动速度+2\n每使用3张高升炮，所有角色随机获得最多3种新春祝福",
+  "desc_src": "id",
+  "srcs": []
+ },
+ {
   "name": "红温",
   "aka": [],
   "ids": [
@@ -1107,19 +1083,7 @@
   "srcs": []
  },
  {
-  "name": "脆弱中枢·对战",
-  "aka": [],
-  "ids": [
-   "10141101"
-  ],
-  "icon": "buff/UT_Buff_10141101.png",
-  "icon_kind": "buff",
-  "desc": "每次受到伤害，本轮受到伤害+1",
-  "desc_src": "id",
-  "srcs": []
- },
- {
-  "name": "脆弱中枢·对战",
+  "name": "脆弱中枢",
   "aka": [],
   "ids": [
    "101411011"
@@ -1140,35 +1104,6 @@
   "icon_kind": "buff",
   "desc": "经过时不会触发战斗，被击倒时，给予击倒者一张【高升炮】。",
   "desc_src": "skill:机械蛇龙",
-  "srcs": []
- },
- {
-  "name": "致命病毒",
-  "aka": [
-   "致命病毒"
-  ],
-  "ids": [
-   "30006011"
-  ],
-  "icon": "buff/UT_Buff_Poisoned.png",
-  "icon_kind": "buff",
-  "desc": "轮次开始时，受到1点伤害",
-  "desc_src": "id",
-  "srcs": []
- },
- {
-  "name": "节日红包计数",
-  "aka": [
-   "节日红包计数"
-  ],
-  "ids": [
-   "50071011",
-   "50071021"
-  ],
-  "icon": "relic/UT_Relic_50071.png",
-  "icon_kind": "relic",
-  "desc": "攻击力+2，移动速度+2\n每使用3张高升炮，所有角色随机获得最多3种新春祝福",
-  "desc_src": "id",
   "srcs": []
  },
  {
@@ -1314,19 +1249,7 @@
   "srcs": []
  },
  {
-  "name": "越战越勇·对战",
-  "aka": [],
-  "ids": [
-   "10131101"
-  ],
-  "icon": "buff/UT_Buff_10131101.png",
-  "icon_kind": "buff",
-  "desc": "每层使自身攻击力+1",
-  "desc_src": "id",
-  "srcs": []
- },
- {
-  "name": "越战越勇·对战",
+  "name": "越战越勇",
   "aka": [],
   "ids": [
    "101311011"
@@ -1452,7 +1375,7 @@
   ]
  },
  {
-  "name": "金鳞·对战",
+  "name": "金鳞",
   "aka": [],
   "ids": [
    "102711011",
@@ -1470,7 +1393,7 @@
   ]
  },
  {
-  "name": "金鳞·对战",
+  "name": "金鳞",
   "aka": [],
   "ids": [
    "1301201"
@@ -1482,6 +1405,20 @@
   "srcs": [
    "苍鲤"
   ]
+ },
+ {
+  "name": "钱袋漏了",
+  "aka": [
+   "口袋漏了"
+  ],
+  "ids": [
+   "30018011"
+  ],
+  "icon": "buff/UT_Buff_GoldDrop.png",
+  "icon_kind": "buff",
+  "desc": "所有角色下次移动后，会掉落等同于移动步数的星币。",
+  "desc_src": "manual",
+  "srcs": []
  },
  {
   "name": "铁壁",
@@ -1509,6 +1446,18 @@
    "是他干的",
    "天王寺雅央"
   ]
+ },
+ {
+  "name": "防御力-3，移动速度-9",
+  "aka": [],
+  "ids": [
+   "1261203"
+  ],
+  "icon": "buff/UT_Buff_1261203.png",
+  "icon_kind": "buff",
+  "desc": "防御力-3，移动速度-9",
+  "desc_src": "id",
+  "srcs": []
  },
  {
   "name": "防火墙",
@@ -1602,6 +1551,18 @@
   "srcs": []
  },
  {
+  "name": "骰点充能",
+  "aka": [],
+  "ids": [
+   "1051201"
+  ],
+  "icon": "buff/UT_Buff_105_Break.png",
+  "icon_kind": "buff",
+  "desc": "",
+  "desc_src": "",
+  "srcs": []
+ },
+ {
   "name": "高升炮",
   "aka": [
    "无法反击"
@@ -1620,7 +1581,7 @@
   ]
  },
  {
-  "name": "魔法扫帚·对战",
+  "name": "魔法扫帚",
   "aka": [],
   "ids": [
    "5009801"
@@ -1628,20 +1589,6 @@
   "icon": "relic/UT_Relic_50098.png",
   "icon_kind": "relic",
   "desc": "每累计转账2次，移动速度额外+1",
-  "desc_src": "id",
-  "srcs": [
-   "魔法扫帚"
-  ]
- },
- {
-  "name": "魔法扫帚·对战",
-  "aka": [],
-  "ids": [
-   "50098011"
-  ],
-  "icon": "relic/UT_Relic_50098.png",
-  "icon_kind": "relic",
-  "desc": "魔法扫帚",
   "desc_src": "id",
   "srcs": [
    "魔法扫帚"
@@ -1684,7 +1631,7 @@
   "srcs": []
  },
  {
-  "name": "鼓舞·对战",
+  "name": "鼓舞",
   "aka": [],
   "ids": [
    "2103201"
@@ -1692,20 +1639,6 @@
   "icon": "card/UT_HandCard_21032.png",
   "icon_kind": "card",
   "desc": "攻击力+2",
-  "desc_src": "id",
-  "srcs": [
-   "鼓舞"
-  ]
- },
- {
-  "name": "鼓舞·对战",
-  "aka": [],
-  "ids": [
-   "21032011"
-  ],
-  "icon": "card/UT_HandCard_21032.png",
-  "icon_kind": "card",
-  "desc": "鼓舞",
   "desc_src": "id",
   "srcs": [
    "鼓舞"
@@ -1721,18 +1654,6 @@
   "icon_kind": "buff",
   "desc": "若上个回合没有受到伤害，则攻击力+3（不叠加，受伤后清除）。",
   "desc_src": "skill:阿兰娜",
-  "srcs": []
- },
- {
-  "name": "龙之咆哮",
-  "aka": [],
-  "ids": [
-   "1261203"
-  ],
-  "icon": "buff/UT_Buff_1261203.png",
-  "icon_kind": "buff",
-  "desc": "防御力-3，移动速度-9",
-  "desc_src": "id",
   "srcs": []
  },
  {
