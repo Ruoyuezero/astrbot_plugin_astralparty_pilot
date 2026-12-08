@@ -36,30 +36,21 @@ def has_icon(e: dict) -> bool:
 
 
 def _groups() -> list[tuple[str, list]]:
-    """[(分组名, [事件...])]。
+    """[(分组名, [事件...])]，顺序：角色限定 → 通用 PVE → 通用 PVP → 各地图事件。
 
-    - 地图事件（map_events）：按所属地图分组，地图专属事件
-    - 通用事件（events）：按 mode 分「通用 · PVE（合作挑战）」与「通用 · PVP（对战）」
+    - 通用事件（kb/events.json）按 mode 分：LIMITED=角色限定、PVE=合作挑战、其余=PVP
+    - 地图事件（kb/map_events.json）按所属地图分组，条数多的在前
+    - 没有图标的事件一律不收录
     """
-    out = []
-    by_map = kb.map_events_by_map()
-    def _order(k: str) -> tuple:
-        return (k == "未标注", -len(by_map[k]), k)   # 归属待补的排最后
-
-    for mapname in sorted(by_map, key=_order):
-        items = [dict(e, kind="map") for e in by_map[mapname]]
-        items = [e for e in items if has_icon(e)]      # 没有图标的不收录
-        if items:
-            label = "地图事件 · 其他（归属待补）" if mapname == "未标注" else f"地图事件 · {mapname}"
-        out.append((label, items))
+    out: list[tuple[str, list]] = []
 
     common = [dict(e, kind="card") for e in kb.events()]
-    common = [e for e in common if has_icon(e)]        # 同上
+    common = [e for e in common if has_icon(e)]
 
-    def mode_of(e):
+    def mode_of(e) -> str:
         return str(e.get("mode") or "").upper()
 
-    limited = [e for e in common if mode_of(e) == "LIMITED"]   # 角色限定事件
+    limited = [e for e in common if mode_of(e) == "LIMITED"]
     pve = [e for e in common if mode_of(e) == "PVE"]
     pvp = [e for e in common if mode_of(e) not in ("LIMITED", "PVE")]
     if limited:
@@ -68,6 +59,19 @@ def _groups() -> list[tuple[str, list]]:
         out.append(("通用事件 · PVE（合作挑战）", pve))
     if pvp:
         out.append(("通用事件 · PVP（对战）", pvp))
+
+    by_map = kb.map_events_by_map()
+
+    def _order(k: str) -> tuple:
+        return (k == "未标注", -len(by_map[k]), k)
+
+    for mapname in sorted(by_map, key=_order):
+        items = [dict(e, kind="map") for e in by_map[mapname]]
+        items = [e for e in items if has_icon(e)]
+        if not items:
+            continue
+        label = "地图事件 · 其他（归属待补）" if mapname == "未标注" else f"地图事件 · {mapname}"
+        out.append((label, items))
     return out
 
 
