@@ -664,11 +664,10 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
                 blocks.text("", _font(18), BODY, line_h=30, indent=8)
 
     # 皮肤（品质标签保留英文，按稀有度上色；顺序同样按稀有度升序，最高在最后）
-    # 皮肤列表：与 /app skin -N 的编号保持一致（原始在最前、羁绊在最后，稀有度升序）
-    _qmap = {str(it.get("no") or "").zfill(2): it.get("quality") for it in (hero.get("skins") or [])}
-    skins = []
-    for _sfx, _lab, _c, _p in hero_skin_sets(hero):
-        skins.append({"no": _sfx, "name": _lab, "quality": _qmap.get(str(_sfx or "").zfill(2), "")})
+    # 皮肤列表：只列有名字的皮肤（原始 / 羁绊不参与），按稀有度升序，最稀有排最后
+    skins = sorted(hero.get("skins") or [],
+                   key=lambda it: (SKIN_RANK.get(_quality_tag(it.get("quality")), 0),
+                                   int(str(it.get("no") or "0").zfill(2) or 0)))
     if skins:
         blocks.heading("皮肤")
         f17, fq, room = _font(17), _serif_font(15), RW
@@ -677,7 +676,7 @@ def render_hero_card(hero: dict, out_path: str, max_bio: int = 5) -> str:
         cur: list[tuple] = []
         cur_w = 0.0
         for idx, it in enumerate(skins, 1):
-            # 序号 = /app skin -N 的序号（原始 1、羁绊最后，稀有度越大号越大）
+            # 序号按列表位置重编（01 起），与 /app skin 里皮肤的先后顺序一致
             no = f"{idx:02d}"
             q = _quality_tag(it.get("quality"))
             seg = [(f"{no} {it['name']}", f17, BODY)]
