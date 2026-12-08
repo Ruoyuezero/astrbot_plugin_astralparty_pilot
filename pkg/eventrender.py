@@ -29,18 +29,34 @@ def _icon_path(e: dict) -> str:
     return ""
 
 
+def has_icon(e: dict) -> bool:
+    """这条事件在图库里有没有图标（没有就不收录）。"""
+    p = _icon_path(e)
+    return bool(p) and os.path.exists(p)
+
+
 def _groups() -> list[tuple[str, list]]:
-    """[(分组名, [事件...])]：地图事件按地图分组，事件卡单独一组。"""
+    """[(分组名, [事件...])]。
+
+    - 地图事件（map_events）：按所属地图分组，地图专属事件
+    - 通用事件（events）：按 mode 分「通用 · PVE（合作挑战）」与「通用 · PVP（对战）」
+    """
     out = []
     by_map = kb.map_events_by_map()
     for mapname in sorted(by_map, key=lambda k: (-len(by_map[k]), k)):
-        items = []
-        for e in by_map[mapname]:
-            items.append(dict(e, kind="map"))
-        out.append((f"地图事件 · {mapname}", items))
-    cards = [dict(e, kind="card") for e in kb.events()]
-    if cards:
-        out.append(("事件卡", cards))
+        items = [dict(e, kind="map") for e in by_map[mapname]]
+        items = [e for e in items if has_icon(e)]      # 没有图标的不收录
+        if items:
+            out.append((f"地图事件 · {mapname}", items))
+
+    common = [dict(e, kind="card") for e in kb.events()]
+    common = [e for e in common if has_icon(e)]        # 同上
+    pve = [e for e in common if str(e.get("mode") or "").upper() == "PVE"]
+    pvp = [e for e in common if str(e.get("mode") or "").upper() != "PVE"]
+    if pve:
+        out.append(("通用事件 · PVE（合作挑战）", pve))
+    if pvp:
+        out.append(("通用事件 · PVP（对战）", pvp))
     return out
 
 
@@ -66,7 +82,7 @@ def render_event_list(out_path: str, cols: int = 6) -> str:
     tf = _font(30, True)
     head = "星趴事件图鉴"
     draw.text((margin, margin), head, font=tf, fill=TITLE)
-    info = f"{total} 条 · 地图事件 + 事件卡 · 编号即游戏内 ID"
+    info = f"{total} 条 · 地图事件 + 通用事件（PVE / PVP）· 编号即游戏内 ID"
     draw.text((margin + tf.getlength(head) + 16, margin + 10), info,
               font=_font(17), fill=MUTE)
     draw.line([margin, margin + header_h - 14, W - margin, margin + header_h - 14],
@@ -124,7 +140,9 @@ def render_event_card(e: dict, out_path: str) -> str:
             blocks.append(("风味", _wrap(str(e["flavor"]), body_f, body_w)))
         if e.get("note"):
             blocks.append(("备注", _wrap(str(e["note"]), body_f, body_w)))
-        subtitle = "事件卡"
+        subtitle = ("通用事件 · PVE（合作挑战）"
+                    if str(e.get("mode") or "").upper() == "PVE"
+                    else "通用事件 · PVP（对战）")
     else:
         acts = [str(a) for a in (e.get("actions") or []) if str(a).strip()]
         if acts:

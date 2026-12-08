@@ -1807,6 +1807,11 @@ class AstralPartyPilotPlugin(Star):
             return
 
         e = hits[0]
+        if not ER.has_icon(e):
+            yield event.plain_result(
+                f"「{e.get('name')}」在游戏素材里没有图标，暂不收录呢～\n"
+                "（目前只收录有图标的事件）")
+            return
         try:
             fd, tmp = tempfile.mkstemp(suffix=".png", prefix="app_event_")
             os.close(fd)
