@@ -55,8 +55,15 @@ def _groups() -> list[tuple[str, list]]:
 
     common = [dict(e, kind="card") for e in kb.events()]
     common = [e for e in common if has_icon(e)]        # 同上
-    pve = [e for e in common if str(e.get("mode") or "").upper() == "PVE"]
-    pvp = [e for e in common if str(e.get("mode") or "").upper() != "PVE"]
+
+    def mode_of(e):
+        return str(e.get("mode") or "").upper()
+
+    limited = [e for e in common if mode_of(e) == "LIMITED"]   # 角色限定事件
+    pve = [e for e in common if mode_of(e) == "PVE"]
+    pvp = [e for e in common if mode_of(e) not in ("LIMITED", "PVE")]
+    if limited:
+        out.append(("角色限定事件", limited))
     if pve:
         out.append(("通用事件 · PVE（合作挑战）", pve))
     if pvp:
@@ -144,8 +151,9 @@ def render_event_card(e: dict, out_path: str) -> str:
             blocks.append(("风味", _wrap(str(e["flavor"]), body_f, body_w)))
         if e.get("note"):
             blocks.append(("备注", _wrap(str(e["note"]), body_f, body_w)))
-        subtitle = ("通用事件 · PVE（合作挑战）"
-                    if str(e.get("mode") or "").upper() == "PVE"
+        _m = str(e.get("mode") or "").upper()
+        subtitle = ("角色限定事件" if _m == "LIMITED"
+                    else "通用事件 · PVE（合作挑战）" if _m == "PVE"
                     else "通用事件 · PVP（对战）")
     else:
         acts = [str(a) for a in (e.get("actions") or []) if str(a).strip()]
