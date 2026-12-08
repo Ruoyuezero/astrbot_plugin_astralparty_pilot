@@ -366,24 +366,6 @@
   "appendix": []
  },
  {
-  "no": "32103",
-  "name": "巨炮出击",
-  "map": "未标注",
-  "stage": "",
-  "order": 0,
-  "actions": [],
-  "appendix": []
- },
- {
-  "no": "35071",
-  "name": "永不言弃",
-  "map": "未标注",
-  "stage": "",
-  "order": 0,
-  "actions": [],
-  "appendix": []
- },
- {
   "no": "32131",
   "name": "冒险开始！",
   "map": "森秋幻境",
@@ -476,6 +458,15 @@
   "appendix": []
  },
  {
+  "no": "32103",
+  "name": "巨炮出击",
+  "map": "水乡古镇",
+  "stage": "",
+  "order": 0,
+  "actions": [],
+  "appendix": []
+ },
+ {
   "no": "35061",
   "name": "万众期待",
   "map": "海选赛运动场",
@@ -505,6 +496,15 @@
  {
   "no": "35064",
   "name": "绝对冲撞",
+  "map": "海选赛运动场",
+  "stage": "",
+  "order": 0,
+  "actions": [],
+  "appendix": []
+ },
+ {
+  "no": "35071",
+  "name": "永不言弃",
   "map": "海选赛运动场",
   "stage": "",
   "order": 0,
