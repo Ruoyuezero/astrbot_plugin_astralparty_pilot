@@ -23,6 +23,7 @@ from astrbot.api.star import Context, Star
 from .pkg import kb
 from .pkg import assets as AS
 from .pkg import cardrender as CR
+from .pkg import eventrender as ER
 from .pkg import maprender as MR
 from .pkg import buffrender as BR
 from .pkg import artlib as AL
@@ -1774,16 +1775,23 @@ class AstralPartyPilotPlugin(Star):
         """
         q = (joined or "").strip()
         if not q:
-            groups = kb.map_events_by_map()
-            lines = [f"🎲 地图事件共 {sum(len(v) for v in groups.values())} 条（按地图分组）", ""]
-            for mapname in sorted(groups, key=lambda k: (-len(groups[k]), k)):
-                items = groups[mapname]
-                names = "、".join(str(x.get("name") or "") for x in items)
-                lines.append(f"· {mapname}（{len(items)}）")
-                lines.append(f"  {names}")
-            lines.append("")
-            lines.append("看单条详情：/app event <名字|编号>，如 /app event 金钱炸弹")
-            yield event.plain_result("\n".join(lines))
+            try:
+                fd, tmp = tempfile.mkstemp(suffix=".png", prefix="app_event_")
+                os.close(fd)
+                await asyncio.to_thread(ER.render_event_list, tmp)
+                yield event.image_result(tmp)
+            except Exception as exc:      # noqa: BLE001
+                logger.error(f"[星趴] 事件总览渲染失败：{exc}")
+                groups = kb.map_events_by_map()
+                lines = [f"🎲 地图事件共 {sum(len(v) for v in groups.values())} 条（按地图分组）", ""]
+                for mapname in sorted(groups, key=lambda k: (-len(groups[k]), k)):
+                    items = groups[mapname]
+                    names = "、".join(str(x.get("name") or "") for x in items)
+                    lines.append(f"· {mapname}（{len(items)}）")
+                    lines.append(f"  {names}")
+                lines.append("")
+                lines.append("看单条详情：/app event <名字|编号>，如 /app event 金钱炸弹")
+                yield event.plain_result("\n".join(lines))
             return
 
         hits = kb.event_find_all(q)
@@ -1799,6 +1807,14 @@ class AstralPartyPilotPlugin(Star):
             return
 
         e = hits[0]
+        try:
+            fd, tmp = tempfile.mkstemp(suffix=".png", prefix="app_event_")
+            os.close(fd)
+            await asyncio.to_thread(ER.render_event_card, e, tmp)
+            yield event.image_result(tmp)
+            return
+        except Exception as exc:      # noqa: BLE001
+            logger.error(f"[星趴] 事件卡渲染失败：{exc}")
         lines = [f"🎲 {e.get('name')}"]
         if e.get("kind") == "map":
             lines.append(f"所属地图：{e.get('map') or '未知'}")
