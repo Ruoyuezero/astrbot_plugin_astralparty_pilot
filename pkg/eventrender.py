@@ -179,7 +179,7 @@ def render_event_card(e: dict, out_path: str) -> str:
         if e.get("effect"):
             blocks.append(("效果", _wrap(str(e["effect"]), body_f, body_w)))
         else:
-            blocks.append(("效果", ["（游戏配置表里没有这条事件的效果文本）"]))
+            blocks.append(("效果", ["（游戏内无说明）"]))
         if e.get("flavor"):
             blocks.append(("风味", _wrap(str(e["flavor"]), body_f, body_w)))
         if e.get("note"):
@@ -191,7 +191,7 @@ def render_event_card(e: dict, out_path: str) -> str:
     else:
         acts = [str(a) for a in (e.get("actions") or []) if str(a).strip()]
         if not acts:
-            acts = ["（游戏配置表里没有这条事件的效果文本，wiki 也尚未收录）"]
+            acts = ["（游戏内无说明）"]
         if acts:
             lines = []
             for a in acts:
