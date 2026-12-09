@@ -1428,7 +1428,7 @@ def _relic_groups() -> list[tuple[str, list[dict]]]:
     return out
 
 
-def render_relic_list(out_path: str, cols: int = 6) -> str:
+def render_relic_list(out_path: str, cols: int = 9) -> str:
     """筹码总览：按流派分组，每格是图标 + 数字编号 + 中文名。"""
     groups = _relic_groups()
     if not groups:
