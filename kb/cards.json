@@ -875,7 +875,7 @@
   ],
   "eff_pvp": [],
   "eff_pve": [],
-  "mode": "通用",
+  "mode": "PVE",
   "source": "角色卡牌:风水师",
   "card_no": "",
   "tagline": "",
@@ -899,7 +899,7 @@
   "eff_pve": [
    "指定10格内的一个怪物，造成1点伤害，回合结束时，如果在手牌中，使自身受到1点伤害"
   ],
-  "mode": "PVE,PVP",
+  "mode": "PVE",
   "source": "角色卡牌:风水师",
   "card_no": "",
   "tagline": "",
@@ -923,7 +923,7 @@
   "eff_pve": [
    "指定5格内的一个敌方角色，造成2点伤害，并施加1层【标记】。无法被反制牌反制"
   ],
-  "mode": "PVE,PVP",
+  "mode": "PVE",
   "source": "角色卡牌:凛",
   "card_no": "",
   "tagline": "",

@@ -430,7 +430,7 @@ def _is_dual_mode(no: str) -> bool:
 
 
 def render_card_list(rows: list[tuple[str, str]], out_path: str,
-                     cols: int = 6, thumb_w: int = 100) -> str:
+                     cols: int = 9, thumb_w: int = 100) -> str:
     """把全部手牌按「战斗牌 / 效果牌·PVP / 效果牌·PVE / 效果牌·通用」分组，
     渲染成一张总览图，写 PNG 返回路径。
 
