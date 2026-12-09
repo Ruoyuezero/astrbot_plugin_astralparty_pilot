@@ -38,8 +38,12 @@ def _row_layout(sections: list) -> int:
     return min(max(longest + 20, 132), CMD_COL_MAX, W - PAD - 170)
 
 
-def render_help(sections: list, out_path: str) -> str:
-    """sections = [(icon, 节名, [(指令, 说明), ...]), ...]"""
+def render_help(sections: list, out_path: str, title: str = "", sub: str = "",
+                foot: str = "") -> str:
+    """sections = [(icon, 节名, [(指令, 说明), ...]), ...]
+
+    title / sub / foot 可覆盖表头与脚注（/appa help 用自己的一套文案）。
+    """
     f_title = _font(30)
     f_sub = _font(15)
     f_sec = _font(19)
@@ -56,9 +60,9 @@ def render_help(sections: list, out_path: str) -> str:
     plan = []                     # (kind, y, payload)
     y = PAD
 
-    plan.append(("title", y, "星趴助手 · 指令一览"))
+    plan.append(("title", y, title or "星趴助手 · 指令一览"))
     y += 42
-    plan.append(("sub", y, "/app 开头的指令都在这张表里 · 名字支持模糊搜索（别名、编号都行）"))
+    plan.append(("sub", y, sub or "/app 开头的指令都在这张表里 · 名字支持模糊搜索（别名、编号都行）"))
     y += 30
 
     for i, (_icon, name, rows) in enumerate(sections):
@@ -73,7 +77,7 @@ def render_help(sections: list, out_path: str) -> str:
         y += 2
 
     y += 12
-    plan.append(("foot", y, "名字支持模糊搜索（别名、编号都能查）· 表格由 bot 实时生成"))
+    plan.append(("foot", y, foot or "名字支持模糊搜索（别名、编号都能查）· 表格由 bot 实时生成"))
     y += 26
 
     total = y + PAD
@@ -106,7 +110,7 @@ def render_help(sections: list, out_path: str) -> str:
     return out_path
 
 
-def build_text(sections: list) -> str:
+def build_text(sections: list, foot: str = "") -> str:
     """同一份数据生成纯文本（图片渲染失败时兜底 / 给 /星趴 用）。
 
     按显示宽度补空格：中文算两格，英文算一格，所以中英混排也能对齐成一列。
@@ -118,7 +122,7 @@ def build_text(sections: list) -> str:
             pad = " " * max(1, 22 - _disp_width(cmd))
             out.append(f"{cmd}{pad}{desc}")
         out.append("")
-    out.append("💡 名字支持模糊搜索（别名、编号都能查）；/app help 随时看这份说明")
+    out.append(foot or "💡 名字支持模糊搜索（别名、编号都能查）；/app help 随时看这份说明")
     return "\n".join(out)
 
 

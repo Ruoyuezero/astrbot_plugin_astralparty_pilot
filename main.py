@@ -193,7 +193,9 @@ APPA_SECTIONS = [
     ]),
 ]
 
-APPA_HELP = HC.build_text(APPA_SECTIONS)
+APPA_HELP = HC.build_text(
+    APPA_SECTIONS,
+    foot="💡 陪玩指令仅管理员可用（admin_qqs）；/appa help 随时看这份说明")
 
 # /appa card|skill|go|choose|stop|buy|atk|def|skip：把某一类动作交给 bot 代动
 PILOT_ACT_ALIAS = {
@@ -2665,7 +2667,11 @@ class AstralPartyPilotPlugin(Star):
         fd, tmp = tempfile.mkstemp(suffix=".png", prefix="appa_help_")
         os.close(fd)
         try:
-            await asyncio.to_thread(HC.render_help, APPA_SECTIONS, tmp)
+            await asyncio.to_thread(
+                HC.render_help, APPA_SECTIONS, tmp,
+                "星趴助手 · 陪玩指令一览",
+                "/appa 开头的指令都在这张表里（仅管理员）· 陪玩引擎仍在开发中",
+                "陪玩指令仅管理员可用 · 表格由 bot 实时生成")
         except Exception as exc:  # noqa: BLE001
             logger.error(f"[星趴] 陪玩帮助图渲染失败：{exc}")
             yield event.plain_result(APPA_HELP)
