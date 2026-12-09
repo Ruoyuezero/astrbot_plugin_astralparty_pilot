@@ -49,6 +49,13 @@ def _map_order() -> list[str]:
         return []
 
 
+def has_desc(e: dict) -> bool:
+    """这条事件有没有说明文本（列表里有的排前面）。"""
+    if str(e.get("effect") or "").strip():
+        return True
+    return any(str(a).strip() for a in (e.get("actions") or []))
+
+
 def _groups() -> list[tuple[str, list]]:
     """[(分组名, [事件...])]，顺序：角色限定 → 通用 PVE → 通用 PVP → 各地图事件。
 
@@ -64,9 +71,12 @@ def _groups() -> list[tuple[str, list]]:
     def mode_of(e) -> str:
         return str(e.get("mode") or "").upper()
 
-    limited = [e for e in common if mode_of(e) == "LIMITED"]
-    pve = [e for e in common if mode_of(e) == "PVE"]
-    pvp = [e for e in common if mode_of(e) not in ("LIMITED", "PVE")]
+    def _desc_first(items: list) -> list:
+        return sorted(items, key=lambda e: 0 if has_desc(e) else 1)
+
+    limited = _desc_first([e for e in common if mode_of(e) == "LIMITED"])
+    pve = _desc_first([e for e in common if mode_of(e) == "PVE"])
+    pvp = _desc_first([e for e in common if mode_of(e) not in ("LIMITED", "PVE")])
     if pve:
         out.append(("通用事件 · PVE（合作挑战）", pve))
     if pvp:
@@ -84,6 +94,7 @@ def _groups() -> list[tuple[str, list]]:
     for mapname in sorted(by_map, key=_order):
         items = [dict(e, kind="map") for e in by_map[mapname]]
         items = [e for e in items if has_icon(e)]
+        items = sorted(items, key=lambda e: 0 if has_desc(e) else 1)
         if not items:
             continue
         label = "地图事件 · 其他（归属待补）" if mapname == "未标注" else f"地图事件 · {mapname}"
