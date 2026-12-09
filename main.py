@@ -157,12 +157,18 @@ HELP_SECTIONS = [
         ("/app in force", "强制重新登录（换号，或本地判断已失效时）"),
         ("/app uid", "我的档案卡：用登录态查自己（uid 是指令名，不是游戏 UID）"),
         ("/app out", "退出登录，删掉本机保存的登录票"),
-        ("/appa sid", "列出本机所有登录票 sid（按账号区分，填 alt_sid 用；仅管理员）"),
     ]),
+]
+
+APP_HELP = HC.build_text(HELP_SECTIONS)
+
+# /appa 系列单独一份帮助（/appa help 用）
+APPA_SECTIONS = [
     ("🎮", "陪玩（仅管理员 · 🚧 开发中，未完全实装）", [
         ("🚧 开发中", "陪玩（/appa 系列）尚在开发，未完全实装，请静待更新"),
         ("/appa", "注入陪玩组件：dll / BepInEx 装进游戏根目录（游戏要关着）"),
         ("/appa rm", "撤回注入：按清单把注入的文件移走（先备份，清单外的一个不动）"),
+        ("/appa sid", "列出本机所有登录票 sid（按账号区分，填 alt_sid 用）"),
         ("/appa rm backup", "清空 _pilot_backup 里的所有备份（只删备份，游戏目录其它位置不碰）"),
         ("/appa on", "全自动陪玩：出牌、技能、移动、战斗全交给 bot"),
         ("/appa off", "玩家自主操控：bot 只推建议，鼠标不碰"),
@@ -187,7 +193,7 @@ HELP_SECTIONS = [
     ]),
 ]
 
-APP_HELP = HC.build_text(HELP_SECTIONS)
+APPA_HELP = HC.build_text(APPA_SECTIONS)
 
 # /appa card|skill|go|choose|stop|buy|atk|def|skip：把某一类动作交给 bot 代动
 PILOT_ACT_ALIAS = {
@@ -2295,6 +2301,10 @@ class AstralPartyPilotPlugin(Star):
                 _act_key(joined) in ("renew", "refresh", "reroll", "刷新", "换一批"):
             sub = "relicrenew"
 
+        if sub in ("help", "h", "帮助", "?", "？", "菜单", "说明"):
+            async for result in self._appa_help(event):
+                yield result
+            return
         if sub in ("me", "我", "自己", "局内", "局内卡", "状态"):
             async for result in self._appa_me(event):
                 yield result
@@ -2649,6 +2659,18 @@ class AstralPartyPilotPlugin(Star):
         except Exception as exc:      # noqa: BLE001
             logger.warning(f"[星趴] /appa me：房间查询失败（{exc}）")
             return None
+
+    async def _appa_help(self, event: AstrMessageEvent):
+        """/appa help：只列 /appa 系列指令（优先出渲染图）。"""
+        fd, tmp = tempfile.mkstemp(suffix=".png", prefix="appa_help_")
+        os.close(fd)
+        try:
+            await asyncio.to_thread(HC.render_help, APPA_SECTIONS, tmp)
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"[星趴] 陪玩帮助图渲染失败：{exc}")
+            yield event.plain_result(APPA_HELP)
+            return
+        yield event.image_result(tmp)
 
     async def _appa_me(self, event: AstrMessageEvent):
         """/appa me：查本机登录账号 —— 在局出局内卡，不在局出档案卡。
