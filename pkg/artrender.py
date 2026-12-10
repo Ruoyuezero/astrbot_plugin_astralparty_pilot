@@ -969,14 +969,15 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
             blocks.items.append(("table", stats, None, None, PAD, blocks.y, 0))
             blocks.y += 26 * (len(stats) + 1)
 
+        # 顺序统一：数值 → 游戏机制 → 主动技能 → 被动技能 → 传记（Boss 形态放被动之后）
+        if f.get("mech"):
+            section("游戏机制", f["mech"])
         if f.get("active") and f["active"] != "无":
             section(f"【主动】{f['active']}", f.get("active_desc"))
         if f.get("passive") and f["passive"] != "无":
             section(f"【被动】{f['passive']}", f.get("passive_desc"))
         if f.get("passive2") and f["passive2"] != "无":
             section(f"【被动】{f['passive2']}", f.get("passive2_desc"))
-        if f.get("mech"):
-            section("机制", f["mech"])
         boss = f.get("boss")
         if boss:
             head = f"【Boss 形态】{boss.get('name') or '强化形态'}"
