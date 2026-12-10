@@ -8001,256 +8001,256 @@
     "scene": "角色介绍",
     "ja": "新しい下働きか？働きぶりを見極めてやる。私に仕えることを光栄に思うがよい",
     "zh": "哦？新的下属吗？看你表现了，侍奉我的代价，可是很高的。",
-    "wav": "voice_116_jp_1.wav",
-    "score": 1.0
+    "wav": "Hero_116_94368221.wav",
+    "score": 0.999
    },
    {
     "no": 2,
     "scene": "角色选择",
     "ja": "私の力が必要か？",
     "zh": "本小姐……",
-    "wav": "voice_116_jp_2.wav",
-    "score": 1.0
+    "wav": "Hero_116_143720423.wav",
+    "score": 0.9991
    },
    {
     "no": 3,
     "scene": "角色入场",
     "ja": "煩わしいな",
     "zh": "必须我本人来吗？",
-    "wav": "voice_116_jp_3.wav",
-    "score": 1.0
+    "wav": "Hero_116_769852502.wav",
+    "score": 0.9993
    },
    {
     "no": 4,
     "scene": "rowspan=\"2\" | 使用技能",
     "ja": "私を追い詰めるからだ",
     "zh": "最近生意如何？",
-    "wav": "voice_116_jp_4.wav",
-    "score": 1.0
+    "wav": "Hero_116_563826268.wav",
+    "score": 0.9984
    },
    {
     "no": 5,
     "scene": "rowspan=\"2\" | 使用技能",
     "ja": "絶望を感じさせてやろう",
     "zh": "好久不见了。",
-    "wav": "voice_116_jp_5.wav",
-    "score": 1.0
+    "wav": "Hero_116_613483991.wav",
+    "score": 0.9963
    },
    {
     "no": 6,
     "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "それはどうかな",
     "zh": "这是你逼我的！",
-    "wav": "voice_116_jp_6.wav",
-    "score": 1.0
+    "wav": "Hero_116_469122256.wav",
+    "score": 0.9985
    },
    {
     "no": 7,
     "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "これで良いな？",
     "zh": "会让你感受绝望的！",
-    "wav": "voice_116_jp_7.wav",
-    "score": 1.0
+    "wav": "Hero_116_514400327.wav",
+    "score": 0.9983
    },
    {
     "no": 8,
     "scene": "rowspan=\"2\" | 移动",
     "ja": "どこまで行くのだ？",
     "zh": "那可不一定。",
-    "wav": "voice_116_jp_8.wav",
-    "score": 1.0
+    "wav": "Hero_116_461713114.wav",
+    "score": 0.9993
    },
    {
     "no": 9,
     "scene": "rowspan=\"2\" | 移动",
     "ja": "私にとっては造作もないことだ",
     "zh": "这样行不行？",
-    "wav": "voice_116_jp_9.wav",
-    "score": 1.0
+    "wav": "Hero_116_776399249.wav",
+    "score": 0.9992
    },
    {
     "no": 10,
     "scene": "rowspan=\"2\" | 欢呼",
     "ja": "やったぞ！",
     "zh": "移步何处？",
-    "wav": "voice_116_jp_10.wav",
-    "score": 1.0
+    "wav": "Hero_116_800274519.wav",
+    "score": 0.9979
    },
    {
     "no": 11,
     "scene": "rowspan=\"2\" | 欢呼",
     "ja": "悪くない",
     "zh": "用走的吗？",
-    "wav": "voice_116_jp_11.wav",
-    "score": 1.0
+    "wav": "Hero_116_869649530.wav",
+    "score": 0.9982
    },
    {
     "no": 12,
     "scene": "rowspan=\"2\" | 负面事件",
     "ja": "忌々しい",
     "zh": "不赖。",
-    "wav": "voice_116_jp_12.wav",
-    "score": 1.0
+    "wav": "Hero_116_295820425.wav",
+    "score": 0.9985
    },
    {
     "no": 13,
     "scene": "rowspan=\"2\" | 负面事件",
     "ja": "なんたることだ",
     "zh": "嗯哼哼。",
-    "wav": "voice_116_jp_13.wav",
-    "score": 1.0
+    "wav": "Hero_116_1048352367.wav",
+    "score": 0.997
    },
    {
     "no": 14,
     "scene": "商店",
     "ja": "早く済ませるぞ。はぁ",
     "zh": "怎么会这样……",
-    "wav": "voice_116_jp_14.wav",
-    "score": 1.0
+    "wav": "Hero_116_409491804.wav",
+    "score": 0.9985
    },
    {
     "no": 15,
     "scene": "事件",
     "ja": "未知なるものか",
     "zh": "可恶……",
-    "wav": "voice_116_jp_15.wav",
-    "score": 1.0
+    "wav": "Hero_116_916244584.wav",
+    "score": 0.9983
    },
    {
     "no": 16,
     "scene": "升级",
     "ja": "このくらい当然だ",
     "zh": "这店……算了，赶快买点东西吧。",
-    "wav": "voice_116_jp_16.wav",
-    "score": 1.0
+    "wav": "Hero_116_93501054.wav",
+    "score": 0.9988
    },
    {
     "no": 17,
     "scene": "rowspan=\"3\" | 受伤",
     "ja": "んは",
     "zh": "不喜欢未知。",
-    "wav": "voice_116_jp_17.wav",
-    "score": 1.0
+    "wav": "Hero_116_134918000.wav",
+    "score": 0.997
    },
    {
     "no": 18,
     "scene": "rowspan=\"3\" | 受伤",
     "ja": "チッ！",
     "zh": "这是应该的。",
-    "wav": "voice_116_jp_18.wav",
-    "score": 1.0
+    "wav": "",
+    "score": 0.2063
    },
    {
     "no": 19,
     "scene": "rowspan=\"3\" | 受伤",
     "ja": "ファァ！",
     "zh": "呀！",
-    "wav": "voice_116_jp_19.wav",
-    "score": 1.0
+    "wav": "Hero_116_582085628.wav",
+    "score": 0.9979
    },
    {
     "no": 20,
     "scene": "死亡",
     "ja": "まさか、ありえぬ",
     "zh": "嗯！",
-    "wav": "voice_116_jp_20.wav",
-    "score": 1.0
+    "wav": "Hero_116_1033903755.wav",
+    "score": 0.996
    },
    {
     "no": 21,
     "scene": "骰点攻击",
     "ja": "私の手を煩わせるな",
     "zh": "欸——！",
-    "wav": "voice_116_jp_21.wav",
-    "score": 1.0
+    "wav": "Hero_116_687593032.wav",
+    "score": 0.9991
    },
    {
     "no": 22,
     "scene": "骰点防御",
     "ja": "手を引くなら今のうちだぞ",
     "zh": "怎么……可能……",
-    "wav": "voice_116_jp_22.wav",
-    "score": 1.0
+    "wav": "Hero_116_593302285.wav",
+    "score": 0.9988
    },
    {
     "no": 23,
     "scene": "攻击<br>（默认）",
     "ja": "そら！",
     "zh": "自己动手吗？",
-    "wav": "voice_116_jp_23.wav",
-    "score": 1.0
+    "wav": "Hero_116_224966144.wav",
+    "score": 0.9974
    },
    {
     "no": 24,
     "scene": "攻击<br>（祭典礼服、暮色魔女）",
     "ja": "決めるわ",
     "zh": "现在收手还不迟。",
-    "wav": "voice_116_jp_24.wav",
-    "score": 1.0
+    "wav": "Hero_116_248796454.wav",
+    "score": 0.9985
    },
    {
     "no": 25,
     "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "態度を改めよ",
     "zh": "呵——！",
-    "wav": "voice_116_jp_25.wav",
-    "score": 1.0
+    "wav": "Hero_116_492408819.wav",
+    "score": 0.9992
    },
    {
     "no": 26,
     "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "もう少しまともなやつはいないのか？",
     "zh": "快点结束吧！",
-    "wav": "voice_116_jp_26.wav",
-    "score": 1.0
+    "wav": "Hero_116_636527473.wav",
+    "score": 0.999
    },
    {
     "no": 27,
     "scene": "奖励（未使用）",
     "ja": "大袈裟な、大したことではない",
     "zh": "下辈子长点心眼！",
-    "wav": "voice_116_jp_27.wav",
-    "score": 1.0
+    "wav": "Hero_116_968920784.wav",
+    "score": 0.999
    },
    {
     "no": 28,
     "scene": "胜利",
     "ja": "私にとっては造作もないことだ",
     "zh": "就没有稍微像样一点的吗？",
-    "wav": "voice_116_jp_28.wav",
-    "score": 1.0
+    "wav": "Hero_116_776399249.wav",
+    "score": 0.9992
    },
    {
     "no": 29,
     "scene": "最大羁绊解锁",
     "ja": "このレベルに到達したのは其方だけ。大したものよ、ますます目が離せぬわ",
     "zh": "这点小成就，就不必大张旗鼓了。",
-    "wav": "voice_116_jp_29.wav",
-    "score": 1.0
+    "wav": "Hero_116_178623027.wav",
+    "score": 0.999
    },
    {
     "no": 30,
     "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
     "ja": "やったぞ！",
     "zh": "对我来说，易如反掌！",
-    "wav": "voice_116_jp_30.wav",
-    "score": 1.0
+    "wav": "Hero_116_800274519.wav",
+    "score": 0.9979
    },
    {
     "no": 31,
     "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
     "ja": "良いそう",
     "zh": "你是唯一达到这个高度的人，了不起。我越来越对你刮目相看了。今后的日子，也要陪着我一起哦，跟班。",
-    "wav": "voice_116_jp_31.wav",
-    "score": 1.0
+    "wav": "",
+    "score": 0.0686
    },
    {
     "no": 32,
     "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
     "ja": "んん",
     "zh": "",
-    "wav": "voice_116_jp_32.wav",
-    "score": 1.0
+    "wav": "",
+    "score": 0.4281
    }
   ]
  },
@@ -8263,232 +8263,232 @@
     "scene": "角色介绍",
     "ja": "セイド・モーゼス。太奏アートミュージアムの時計修復師さ。君とはあんまり仕事で関わらないけど、覚えておいて。",
     "zh": "赛迪·摩西，【太秦艺术馆】的兼职机械修复师。虽然我们工作没有什么交集，但还是请多多指教了。",
-    "wav": "voice_125_jp_1.wav",
-    "score": 1.0
+    "wav": "Hero_125_642657826.wav",
+    "score": 0.9979
    },
    {
     "no": 2,
     "scene": "角色选择",
     "ja": "二梃のリズム、刻もうか。",
     "zh": "双枪华尔兹。",
-    "wav": "voice_125_jp_2.wav",
-    "score": 1.0
+    "wav": "Hero_125_1051730014.wav",
+    "score": 0.9985
    },
    {
     "no": 3,
     "scene": "角色入场",
     "ja": "狙い通り、ズバっと決めようか。",
     "zh": "按时才是完成任务的第一步。",
-    "wav": "voice_125_jp_3.wav",
-    "score": 1.0
+    "wav": "Hero_125_263589875.wav",
+    "score": 0.9978
    },
    {
     "no": 4,
     "scene": "rowspan=\"2\" | 使用技能",
     "ja": "狂いのない世界へ、ようこそ。",
     "zh": "哟，美女~",
-    "wav": "voice_125_jp_4.wav",
-    "score": 1.0
+    "wav": "Hero_125_550808374.wav",
+    "score": 0.9986
    },
    {
     "no": 5,
     "scene": "rowspan=\"2\" | 使用技能",
     "ja": "加速開始、ずれるなよ。",
     "zh": "不要老是针对我啊。",
-    "wav": "voice_125_jp_5.wav",
-    "score": 1.0
+    "wav": "Hero_125_669371752.wav",
+    "score": 0.9978
    },
    {
     "no": 6,
     "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "狙った以上、外さないだけさ。",
     "zh": "要不要我陪你玩游戏？",
-    "wav": "voice_125_jp_6.wav",
-    "score": 1.0
+    "wav": "Hero_125_43349490.wav",
+    "score": 0.9985
    },
    {
     "no": 7,
     "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "誤算なし、完璧だ。",
     "zh": "不要老抓我床单啦。",
-    "wav": "voice_125_jp_7.wav",
-    "score": 1.0
+    "wav": "Hero_125_798595891.wav",
+    "score": 0.9966
    },
    {
     "no": 8,
     "scene": "rowspan=\"2\" | 移动",
     "ja": "時の律に従って。",
     "zh": "精准，快速，完美！",
-    "wav": "voice_125_jp_8.wav",
-    "score": 1.0
+    "wav": "Hero_125_244248137.wav",
+    "score": 0.9987
    },
    {
     "no": 9,
     "scene": "rowspan=\"2\" | 移动",
     "ja": "静かに動こう。",
     "zh": "感受一下什么是精准吧！",
-    "wav": "voice_125_jp_9.wav",
-    "score": 1.0
+    "wav": "Hero_125_470823886.wav",
+    "score": 0.9981
    },
    {
     "no": 10,
     "scene": "rowspan=\"2\" | 欢呼",
     "ja": "運も実力のうちさ。",
     "zh": "精准无误。",
-    "wav": "voice_125_jp_10.wav",
-    "score": 1.0
+    "wav": "Hero_125_1044441625.wav",
+    "score": 0.9991
    },
    {
     "no": 11,
     "scene": "rowspan=\"2\" | 欢呼",
     "ja": "いいね。",
     "zh": "枪炮无眼。",
-    "wav": "voice_125_jp_11.wav",
-    "score": 1.0
+    "wav": "Hero_125_82960071.wav",
+    "score": 0.9991
    },
    {
     "no": 12,
     "scene": "rowspan=\"2\" | 负面事件",
     "ja": "(溜息) これじゃあ優雅さゼロだね。",
     "zh": "如钟表一般精密。",
-    "wav": "voice_125_jp_12.wav",
-    "score": 1.0
+    "wav": "Hero_125_1037550804.wav",
+    "score": 0.9976
    },
    {
     "no": 13,
     "scene": "rowspan=\"2\" | 负面事件",
     "ja": "油断するとすぐこれだ。",
     "zh": "悄悄地接近。",
-    "wav": "voice_125_jp_13.wav",
-    "score": 1.0
+    "wav": "Hero_125_107091008.wav",
+    "score": 0.9987
    },
    {
     "no": 14,
     "scene": "商店",
     "ja": "遊び道具は、手を抜けないから。",
     "zh": "嗯……",
-    "wav": "voice_125_jp_14.wav",
-    "score": 1.0
+    "wav": "Hero_125_1004600541.wav",
+    "score": 0.9985
    },
    {
     "no": 15,
     "scene": "事件",
     "ja": "なんだこれ？でも、悪くない流れかも。",
     "zh": "运气，也是实力。",
-    "wav": "voice_125_jp_15.wav",
-    "score": 1.0
+    "wav": "Hero_125_1041620631.wav",
+    "score": 0.9977
    },
    {
     "no": 16,
     "scene": "升级",
     "ja": "「迷いなく正確に」それが僕の流儀さ。",
     "zh": "大意了。",
-    "wav": "voice_125_jp_16.wav",
-    "score": 1.0
+    "wav": "Hero_125_366576052.wav",
+    "score": 0.9986
    },
    {
     "no": 17,
     "scene": "rowspan=\"2\" | 受伤",
     "ja": "うっ！",
     "zh": "这一点都不优雅。",
-    "wav": "voice_125_jp_17.wav",
-    "score": 1.0
+    "wav": "",
+    "score": 0.0676
    },
    {
     "no": 18,
     "scene": "rowspan=\"2\" | 受伤",
     "ja": "くっ！",
     "zh": "工作上的工具可不能少。",
-    "wav": "voice_125_jp_18.wav",
-    "score": 1.0
+    "wav": "Hero_125_615590880.wav",
+    "score": 0.9953
    },
    {
     "no": 19,
     "scene": "死亡",
     "ja": "くっ、精度...変えた代償か...",
     "zh": "只买必需品。",
-    "wav": "voice_125_jp_19.wav",
-    "score": 1.0
+    "wav": "Hero_125_565989724.wav",
+    "score": 0.996
    },
    {
     "no": 20,
     "scene": "rowspan=\"2\" | 骰点攻击",
     "ja": "シグナルコール、スタート。",
     "zh": "说不定是好事。",
-    "wav": "voice_125_jp_20.wav",
-    "score": 1.0
+    "wav": "Hero_125_69168642.wav",
+    "score": 0.9967
    },
    {
     "no": 21,
     "scene": "rowspan=\"2\" | 骰点攻击",
     "ja": "怒りの律動、二挺で奏でよう。",
     "zh": "从不拖沓，精准完成。这是我的座右铭。",
-    "wav": "voice_125_jp_21.wav",
-    "score": 1.0
+    "wav": "Hero_125_419465725.wav",
+    "score": 0.9989
    },
    {
     "no": 22,
     "scene": "骰点防御",
     "ja": "僕に当てたいなら、もっと腕を磨かないとね。",
     "zh": "欸！",
-    "wav": "voice_125_jp_22.wav",
-    "score": 1.0
+    "wav": "Hero_125_474031124.wav",
+    "score": 0.9978
    },
    {
     "no": 23,
     "scene": "攻击<br>（默认、特殊委派）",
     "ja": "ふっ！",
     "zh": "呃唉……",
-    "wav": "voice_125_jp_23.wav",
-    "score": 1.0
+    "wav": "Hero_125_814277630.wav",
+    "score": 0.991
    },
    {
     "no": 24,
     "scene": "攻击<br>（羁绊皮肤）",
     "ja": "(鼻歌)",
     "zh": "大……大意的……代价……",
-    "wav": "voice_125_jp_24.wav",
-    "score": 1.0
+    "wav": "Hero_125_109410376.wav",
+    "score": 0.9993
    },
    {
     "no": 25,
     "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "勝負の時点で、運は決まってたのさ。",
     "zh": "计时开始。",
-    "wav": "voice_125_jp_25.wav",
-    "score": 1.0
+    "wav": "Hero_125_292587681.wav",
+    "score": 0.998
    },
    {
     "no": 26,
     "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "結果は、最初から見えていた。",
     "zh": "看我精准防御。",
-    "wav": "voice_125_jp_26.wav",
-    "score": 1.0
+    "wav": "Hero_125_31039730.wav",
+    "score": 0.9986
    },
    {
     "no": 27,
     "scene": "奖励（未使用）",
     "ja": "心と機構は狂いなく一体、それが美しいのさ。",
     "zh": "嘿！",
-    "wav": "voice_125_jp_27.wav",
-    "score": 1.0
+    "wav": "Hero_125_724942292.wav",
+    "score": 0.9986
    },
    {
     "no": 28,
     "scene": "胜利",
     "ja": "計算通り、美しく決まったね。",
     "zh": "嗯……",
-    "wav": "voice_125_jp_28.wav",
-    "score": 1.0
+    "wav": "Hero_125_363110590.wav",
+    "score": 0.9987
    },
    {
     "no": 29,
     "scene": "最大羁绊解锁",
     "ja": "僕の秘密を知ったって事は、もう君も立派な相棒ってワケだ。これからも、頼りにしてるよ。",
     "zh": "遇到我是你点背。",
-    "wav": "voice_125_jp_29.wav",
-    "score": 1.0
+    "wav": "Hero_125_117421770.wav",
+    "score": 0.9974
    }
   ]
  },
@@ -8695,6 +8695,1378 @@
     "zh": "哎呀，又来了？",
     "wav": "voice_303_226234878.wav",
     "score": 0.9975
+   }
+  ]
+ },
+ "130": {
+  "name": "苍鲤",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍",
+    "ja": "天川蒼鯉よ。あなた、ちょうどいいところに来てくれたわ。家の管理が大変なの。",
+    "zh": "我是天川苍鲤。你来得正是时候。打理这个家可不容易呢。",
+    "wav": "voice_130_24069832.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "お姉さんと遊ぶ？",
+    "zh": "要陪姐姐玩吗？",
+    "wav": "voice_130_309728346.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 3,
+    "scene": "角色入场1",
+    "ja": "素敵な時間にしましょう。",
+    "zh": "让我们享受美好时光吧。",
+    "wav": "voice_130_57218205.wav",
+    "score": 1.0
+   },
+   {
+    "no": 4,
+    "scene": "角色入场2",
+    "ja": "腕が鳴るわ",
+    "zh": "我都手痒了。",
+    "wav": "voice_130_1029064842.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 5,
+    "scene": "使用技能1",
+    "ja": "お姉さんの愛を感じて。",
+    "zh": "感受姐姐的爱吧。",
+    "wav": "voice_130_314842324.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 6,
+    "scene": "使用技能2",
+    "ja": "これが私の真骨頂！",
+    "zh": "这才是我的真本事！",
+    "wav": "voice_130_854032891.wav",
+    "score": 0.999
+   },
+   {
+    "no": 7,
+    "scene": "使用卡牌1",
+    "ja": "そーっとね",
+    "zh": "轻轻地呢。",
+    "wav": "voice_130_203959402.wav",
+    "score": 0.999
+   },
+   {
+    "no": 8,
+    "scene": "使用卡牌2",
+    "ja": "ひょうたんの中身は何でしょう？",
+    "zh": "葫芦里装的是什么呢？",
+    "wav": "voice_130_863396460.wav",
+    "score": 0.9985
+   },
+   {
+    "no": 9,
+    "scene": "移动1",
+    "ja": "サイコロ行きますよ",
+    "zh": "要掷骰子了哦。",
+    "wav": "voice_130_1069493921.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 10,
+    "scene": "移动2",
+    "ja": "出発します。",
+    "zh": "出发了。",
+    "wav": "voice_130_263016217.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 11,
+    "scene": "欢呼1",
+    "ja": "乾杯しましょう。",
+    "zh": "干杯。",
+    "wav": "voice_130_655524308.wav",
+    "score": 1.0
+   },
+   {
+    "no": 12,
+    "scene": "欢呼2",
+    "ja": "美味しいわ。",
+    "zh": "真好喝。",
+    "wav": "voice_130_215149489.wav",
+    "score": 1.0
+   },
+   {
+    "no": 13,
+    "scene": "负面事件1",
+    "ja": "うぅ、頭痛がしてきたわ。",
+    "zh": "唔……头开始痛了。",
+    "wav": "voice_130_921185821.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 14,
+    "scene": "负面事件2",
+    "ja": "嘘でしょ？",
+    "zh": "不会吧？",
+    "wav": "voice_130_704867440.wav",
+    "score": 0.999
+   },
+   {
+    "no": 15,
+    "scene": "商店1",
+    "ja": "おつまみありますか？",
+    "zh": "有下酒菜吗？",
+    "wav": "voice_130_351323599.wav",
+    "score": 1.0
+   },
+   {
+    "no": 16,
+    "scene": "商店2",
+    "ja": "素敵なものがいっぱい。",
+    "zh": "好东西真不少。",
+    "wav": "voice_130_690091007.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 17,
+    "scene": "事件",
+    "ja": "あら、なあに？",
+    "zh": "哎呀，怎么了？",
+    "wav": "voice_130_796751324.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 18,
+    "scene": "升级",
+    "ja": "ちょっと酔っちゃった。",
+    "zh": "有点醉了呢。",
+    "wav": "voice_130_236048482.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 19,
+    "scene": "受伤1",
+    "ja": "あっ！",
+    "zh": "啊！",
+    "wav": "voice_130_89654318.wav",
+    "score": 0.9933
+   },
+   {
+    "no": 20,
+    "scene": "受伤2",
+    "ja": "いやっ！",
+    "zh": "呀啊！",
+    "wav": "voice_130_259862605.wav",
+    "score": 0.9961
+   },
+   {
+    "no": 21,
+    "scene": "死亡",
+    "ja": "最後に一口…",
+    "zh": "最后一口……",
+    "wav": "voice_130_36853035.wav",
+    "score": 0.9967
+   },
+   {
+    "no": 22,
+    "scene": "骰点攻击1",
+    "ja": "痛いわよ。",
+    "zh": "会很痛的哦。",
+    "wav": "voice_130_336269830.wav",
+    "score": 0.997
+   },
+   {
+    "no": 23,
+    "scene": "骰点攻击2",
+    "ja": "分家を甘く見ないことね。",
+    "zh": "可别小看分家哦。",
+    "wav": "voice_130_1073440795.wav",
+    "score": 1.0
+   },
+   {
+    "no": 24,
+    "scene": "骰点攻击3",
+    "ja": "がっかりさせないでね。",
+    "zh": "别让我失望哦。",
+    "wav": "voice_130_491745153.wav",
+    "score": 1.0
+   },
+   {
+    "no": 25,
+    "scene": "骰点防御",
+    "ja": "推しが弱いわ。",
+    "zh": "力量太弱了哦。",
+    "wav": "voice_130_995113012.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 26,
+    "scene": "攻击（默认）(1/3)",
+    "ja": "え！ああ。ふふ。",
+    "zh": "哈！啊哈~嗯哼~",
+    "wav": "voice_130_192569633.wav",
+    "score": 1.0
+   },
+   {
+    "no": 27,
+    "scene": "攻击（默认）(2/3)",
+    "ja": "え！ああ。ふふ。",
+    "zh": "哈！啊哈~嗯哼~",
+    "wav": "voice_130_974424258.wav",
+    "score": 1.0
+   },
+   {
+    "no": 28,
+    "scene": "攻击（默认）(3/3)",
+    "ja": "え！ああ。ふふ。",
+    "zh": "哈！啊哈~嗯哼~",
+    "wav": "voice_130_368279319.wav",
+    "score": 1.0
+   },
+   {
+    "no": 29,
+    "scene": "攻击（羁绊皮肤）(1/2)",
+    "ja": "やあ。ふふ。",
+    "zh": "呀~嗯哼~",
+    "wav": "voice_130_367122151.wav",
+    "score": 0.9743
+   },
+   {
+    "no": 30,
+    "scene": "攻击（羁绊皮肤）(2/2)",
+    "ja": "やあ。ふふ。",
+    "zh": "呀~嗯哼~",
+    "wav": "voice_130_368279319.wav",
+    "score": 1.0
+   },
+   {
+    "no": 31,
+    "scene": "攻击胜利1",
+    "ja": "ふわふわ気分を味わって。",
+    "zh": "飘飘然的滋味。",
+    "wav": "voice_130_905611840.wav",
+    "score": 0.9988
+   },
+   {
+    "no": 32,
+    "scene": "攻击胜利2",
+    "ja": "相手が悪かったわね。",
+    "zh": "只能怪你选错了对手呢。",
+    "wav": "voice_130_984911151.wav",
+    "score": 1.0
+   },
+   {
+    "no": 33,
+    "scene": "奖励（未使用）",
+    "ja": "一族に栄誉があれ。",
+    "zh": "愿家族享有荣耀。",
+    "wav": "voice_130_313138693.wav",
+    "score": 0.998
+   },
+   {
+    "no": 34,
+    "scene": "胜利",
+    "ja": "祝杯をあげましょう",
+    "zh": "举杯庆祝吧。",
+    "wav": "voice_130_899010154.wav",
+    "score": 0.9976
+   },
+   {
+    "no": 35,
+    "scene": "最大羁绊解锁",
+    "ja": "あなたが頑張っているのを、お姉さんはちゃんと見てますよ。ご褒美にいいことしてあげる。",
+    "zh": "你的努力，姐姐可都好好看着呢。作为奖励，姐姐会好好犒劳你的哦。",
+    "wav": "voice_130_304006783.wav",
+    "score": 1.0
+   }
+  ]
+ },
+ "109": {
+  "name": "Z3000",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/b/b2/Bond_Z3000_1.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/b/b2/Bond_Z3000_1.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_1052652615.wav",
+    "score": 0.9959
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/5/5b/Z3000_7.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/5/5b/Z3000_7.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_664751808.wav",
+    "score": 0.9798
+   },
+   {
+    "no": 3,
+    "scene": "角色入场",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/8/8f/Z3000_3.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/8/8f/Z3000_3.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_100084911.wav",
+    "score": 0.9117
+   },
+   {
+    "no": 4,
+    "scene": "使用技能",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/8/8d/Z3000_4.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/8/8d/Z3000_4.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_177767486.wav",
+    "score": 0.9916
+   },
+   {
+    "no": 5,
+    "scene": "使用技能",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/4/4d/Z3000_5.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/4/4d/Z3000_5.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_531442532.wav",
+    "score": 0.996
+   },
+   {
+    "no": 6,
+    "scene": "rowspan=\"5\" |使用卡片<br />移动<br />骰点攻击<br />骰点防御",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/8/8d/Z3000_4.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/8/8d/Z3000_4.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_177767486.wav",
+    "score": 0.9916
+   },
+   {
+    "no": 7,
+    "scene": "欢呼",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_3279469.wav",
+    "score": 0.9761
+   },
+   {
+    "no": 8,
+    "scene": "负面事件",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/f/fe/Z3000_10.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/f/fe/Z3000_10.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_893874866.wav",
+    "score": 0.9784
+   },
+   {
+    "no": 9,
+    "scene": "rowspan=\"2\" |商店",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/6/62/Z3000_11.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/6/62/Z3000_11.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_901048529.wav",
+    "score": 0.9857
+   },
+   {
+    "no": 10,
+    "scene": "事件",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/6/62/Z3000_11.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/6/62/Z3000_11.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_901048529.wav",
+    "score": 0.9857
+   },
+   {
+    "no": 11,
+    "scene": "升级",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_3279469.wav",
+    "score": 0.9761
+   },
+   {
+    "no": 12,
+    "scene": "受伤",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/7/72/Z3000_8.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/7/72/Z3000_8.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_762539822.wav",
+    "score": 0.9867
+   },
+   {
+    "no": 13,
+    "scene": "死亡",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/2/2a/Z3000_6.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/2/2a/Z3000_6.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_535842321.wav",
+    "score": 0.9878
+   },
+   {
+    "no": 14,
+    "scene": "攻击胜利",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/4/45/Z3000_2.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/4/45/Z3000_2.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_61767339.wav",
+    "score": 0.9904
+   },
+   {
+    "no": 15,
+    "scene": "奖励（未使用）",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/a/ab/Z3000_12.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/a/ab/Z3000_12.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_988091399.wav",
+    "score": 0.9928
+   },
+   {
+    "no": 16,
+    "scene": "胜利",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/b/be/Z3000_1.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_3279469.wav",
+    "score": 0.9761
+   },
+   {
+    "no": 17,
+    "scene": "最大羁绊解锁",
+    "ja": "[[文件:UT_AccountHeadShot_70909.png|30px|link=https://static.wikitide.net/astralpartywiki/1/1b/Bond_Z3000_2.ogg?download]]",
+    "zh": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/1/1b/Bond_Z3000_2.ogg\">[[文件:UT_AccountHeadShot_70909.png|30px|link=]]</div>",
+    "wav": "Hero_109_966501783.wav",
+    "score": 0.992
+   }
+  ]
+ },
+ "118": {
+  "name": "阿尔",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍",
+    "ja": "ああ？見ない顔だな、足手まといにはなるなよ、猟犬の餌になりたくはねえだろう、なあ？",
+    "zh": "吼？新来的？可别扯我帮派的后腿，不然——拉你去喂狗！",
+    "wav": "Hero_118_444878900.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "見返りはあるんだろうなあ？",
+    "zh": "要我亲自出马……",
+    "wav": "Hero_118_594007271.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 3,
+    "scene": "角色入场",
+    "ja": "速戦即決！",
+    "zh": "可别让我感到无聊啊，呵呵。",
+    "wav": "Hero_118_86365835.wav",
+    "score": 0.9948
+   },
+   {
+    "no": 4,
+    "scene": "rowspan=\"2\" | 使用技能",
+    "ja": "奥の手を使う！",
+    "zh": "嗯，有自己人在。",
+    "wav": "Hero_118_962529227.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 5,
+    "scene": "rowspan=\"2\" | 使用技能",
+    "ja": "冥土の土産に見せてやる！",
+    "zh": "啧，麻烦的家伙。",
+    "wav": "Hero_118_1020222190.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 6,
+    "scene": "rowspan=\"2\" | 使用卡牌",
+    "ja": "俺を失望させるなよ",
+    "zh": "就用特殊手段吧！",
+    "wav": "Hero_118_929800837.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 7,
+    "scene": "rowspan=\"2\" | 使用卡牌",
+    "ja": "プレゼントだぜ～",
+    "zh": "让你知道厉害！",
+    "wav": "Hero_118_1054155740.wav",
+    "score": 0.9985
+   },
+   {
+    "no": 8,
+    "scene": "rowspan=\"2\" | 移动",
+    "ja": "行くぞ",
+    "zh": "可别让我失望。",
+    "wav": "Hero_118_711473226.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 9,
+    "scene": "rowspan=\"2\" | 移动",
+    "ja": "車は…ねえか…",
+    "zh": "给你的奖赏。",
+    "wav": "Hero_118_229912106.wav",
+    "score": 0.9966
+   },
+   {
+    "no": 10,
+    "scene": "欢呼",
+    "ja": "予想通りだな",
+    "zh": "嗯？专车呢？",
+    "wav": "Hero_118_571051316.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 11,
+    "scene": "rowspan=\"2\" | 负面事件",
+    "ja": "むう…",
+    "zh": "走着看吧。",
+    "wav": "Hero_118_853413101.wav",
+    "score": 0.9945
+   },
+   {
+    "no": 12,
+    "scene": "rowspan=\"2\" | 负面事件",
+    "ja": "くそっ、計算が狂ったか",
+    "zh": "幸运是不会长久的。",
+    "wav": "Hero_118_339417859.wav",
+    "score": 0.9962
+   },
+   {
+    "no": 13,
+    "scene": "rowspan=\"2\" | 商店",
+    "ja": "こりゃ掃除が必要だな",
+    "zh": "预期相同。",
+    "wav": "Hero_118_128807119.wav",
+    "score": 0.998
+   },
+   {
+    "no": 14,
+    "scene": "rowspan=\"2\" | 商店",
+    "ja": "たったこれだけかよ",
+    "zh": "可恶，失算了。",
+    "wav": "Hero_118_589700718.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 15,
+    "scene": "事件",
+    "ja": "こ、これは、だな…",
+    "zh": "对我如此无礼……",
+    "wav": "Hero_118_889170485.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 16,
+    "scene": "升级",
+    "ja": "褒美ってのは実力で手にするもんだ",
+    "zh": "就这么点东西？",
+    "wav": "Hero_118_344404610.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 17,
+    "scene": "rowspan=\"2\" | 受伤",
+    "ja": "ぬわっ！",
+    "zh": "全部扫光。",
+    "wav": "Hero_118_741122343.wav",
+    "score": 0.998
+   },
+   {
+    "no": 18,
+    "scene": "rowspan=\"2\" | 受伤",
+    "ja": "チィッ！",
+    "zh": "吼呀？",
+    "wav": "Hero_118_256897746.wav",
+    "score": 0.991
+   },
+   {
+    "no": 19,
+    "scene": "死亡",
+    "ja": "まだ…死ねねえ…",
+    "zh": "匹配实力的奖励。",
+    "wav": "Hero_118_175770541.wav",
+    "score": 0.9966
+   },
+   {
+    "no": 20,
+    "scene": "rowspan=\"2\" | 骰点攻击",
+    "ja": "決める",
+    "zh": "切……",
+    "wav": "Hero_118_484742449.wav",
+    "score": 0.9936
+   },
+   {
+    "no": 21,
+    "scene": "rowspan=\"2\" | 骰点攻击",
+    "ja": "目障りなやつだ",
+    "zh": "呃——",
+    "wav": "Hero_118_894226223.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 22,
+    "scene": "骰点防御",
+    "ja": "本気でやってんのか？",
+    "zh": "可是……家族还未……",
+    "wav": "Hero_118_448170864.wav",
+    "score": 0.998
+   },
+   {
+    "no": 23,
+    "scene": "攻击",
+    "ja": "消えろ！",
+    "zh": "碍眼的家伙。",
+    "wav": "Hero_118_309551661.wav",
+    "score": 0.9978
+   },
+   {
+    "no": 24,
+    "scene": "rowspan=\"2\" | 攻击胜利",
+    "ja": "俺は必ず、野望を成就させる!",
+    "zh": "一招解决！",
+    "wav": "Hero_118_93539165.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 25,
+    "scene": "rowspan=\"2\" | 攻击胜利",
+    "ja": "二度とそのツラ見せんじゃねぇ",
+    "zh": "竟敢攻击我！",
+    "wav": "Hero_118_1059121214.wav",
+    "score": 0.9985
+   },
+   {
+    "no": 26,
+    "scene": "奖励（未使用）",
+    "ja": "些末なことだ",
+    "zh": "接招吧！",
+    "wav": "Hero_118_298872102.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 27,
+    "scene": "胜利",
+    "ja": "我が一族の名誉のために！",
+    "zh": "我的心愿必将实现！",
+    "wav": "Hero_118_321738960.wav",
+    "score": 0.9974
+   },
+   {
+    "no": 28,
+    "scene": "最大羁绊解锁",
+    "ja": "こう言うのは得意じゃねえんだが、まあ、なんだ。お前にしては、よくやったんじゃねえか",
+    "zh": "滚出我的视线内！",
+    "wav": "Hero_118_897909827.wav",
+    "score": 0.9982
+   }
+  ]
+ },
+ "301": {
+  "name": "超绝最可爱天使酱",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍（未使用）",
+    "ja": "ジェルばんは！超てんちゃんだよ！チャンネル登録よろしくね！",
+    "zh": "小天使请安！我是超天酱！请订阅频道哦！",
+    "wav": "Hero_301_363549626.wav",
+    "score": 0.9988
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "この混沌とした令和のインターネットを照らす一筋の光。",
+    "zh": "照亮这混沌令和互联网的一缕光芒。",
+    "wav": "Hero_301_824042612.wav",
+    "score": 0.9987
+   },
+   {
+    "no": 3,
+    "scene": "角色入场",
+    "ja": "ジェルばんは～",
+    "zh": "小天使请安～！",
+    "wav": "Hero_301_300093794.wav",
+    "score": 0.9987
+   },
+   {
+    "no": 4,
+    "scene": "rowspan=\"2\"|使用技能",
+    "ja": "✝昇天✝っと…",
+    "zh": "✝升天✝咯～",
+    "wav": "Hero_301_769849866.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 5,
+    "scene": "这就是超天酱的力量……！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/9/9f/KAngel_05.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "これが超てんちゃんの力……！",
+    "wav": "Hero_301_199157350.wav",
+    "score": 0.9978
+   },
+   {
+    "no": 6,
+    "scene": "rowspan=\"2\"|使用卡牌",
+    "ja": "さーて、どうなるでしょう〜",
+    "zh": "那么～会怎么样呢～？",
+    "wav": "Hero_301_612026862.wav",
+    "score": 0.9993
+   },
+   {
+    "no": 7,
+    "scene": "会顺利吗？",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/1/1a/KAngel_26.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "上手くいくかな？",
+    "wav": "Hero_301_1017516233.wav",
+    "score": 0.9994
+   },
+   {
+    "no": 8,
+    "scene": "rowspan=\"2\"|移动",
+    "ja": "ジェルばんは！",
+    "zh": "小天使请安！",
+    "wav": "Hero_301_222366082.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 9,
+    "scene": "天使要掷骰子啦～！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/f/f9/KAngel_11.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "天使はサイコロを振るぞーっと！",
+    "wav": "Hero_301_254738395.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 10,
+    "scene": "rowspan=\"2\"|欢呼",
+    "ja": "みんなのおかげだよ！",
+    "zh": "都是大家的功劳哦！",
+    "wav": "Hero_301_9424318.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 11,
+    "scene": "耶！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/9/9d/KAngel_14.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "イエィ！",
+    "wav": "Hero_301_384821113.wav",
+    "score": 0.9919
+   },
+   {
+    "no": 12,
+    "scene": "rowspan=\"2\"|负面事件",
+    "ja": "お前らのせいでーす。",
+    "zh": "都是你们的错～！",
+    "wav": "Hero_301_924658287.wav",
+    "score": 0.9995
+   },
+   {
+    "no": 13,
+    "scene": "哼～嗯……",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/4/42/KAngel_15.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "へえぇぇ…",
+    "wav": "Hero_301_518011441.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 14,
+    "scene": "商店",
+    "ja": "タワマン売ってるかな〜",
+    "zh": "不知道有没有卖塔楼豪宅呀～？",
+    "wav": "Hero_301_44787907.wav",
+    "score": 0.9985
+   },
+   {
+    "no": 15,
+    "scene": "事件",
+    "ja": "イベント発生のご報告です！",
+    "zh": "事件发生的报告！",
+    "wav": "Hero_301_45767615.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 16,
+    "scene": "升级",
+    "ja": "来たーー！！！",
+    "zh": "来——啦！！！",
+    "wav": "Hero_301_804884454.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 17,
+    "scene": "rowspan=\"3\"|受伤",
+    "ja": "ひいい！！",
+    "zh": "嘿咦！！",
+    "wav": "Hero_301_205252271.wav",
+    "score": 0.9979
+   },
+   {
+    "no": 18,
+    "scene": "呀啊！！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/4/47/KAngel_25.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "ぎゃっ！！",
+    "wav": "Hero_301_934446577.wav",
+    "score": 0.9872
+   },
+   {
+    "no": 19,
+    "scene": "骗人！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/3/34/KAngel_09.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "うそっ！",
+    "wav": "Hero_301_233165362.wav",
+    "score": 0.9961
+   },
+   {
+    "no": 20,
+    "scene": "死亡",
+    "ja": "光が…消えていく…",
+    "zh": "光芒……正在消失……",
+    "wav": "Hero_301_233837389.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 21,
+    "scene": "骰点攻击",
+    "ja": "今すぐ消えてね！",
+    "zh": "现在就消失吧！",
+    "wav": "Hero_301_161243067.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 22,
+    "scene": "骰点防御",
+    "ja": "パーペキなガード！",
+    "zh": "完美防御！",
+    "wav": "Hero_301_738677556.wav",
+    "score": 0.9976
+   },
+   {
+    "no": 23,
+    "scene": "攻击（默认）",
+    "ja": "インターネット・エンジェル、ただいま降臨！",
+    "zh": "网络天使，此刻降临！",
+    "wav": "Hero_301_199689900.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 24,
+    "scene": "rowspan=\"2\"|攻击（网络主播粉丝量不大于8）",
+    "ja": "rowspan=\"2\"|あは！ほ！",
+    "zh": "rowspan=\"2\"|啊哈！嚯！",
+    "wav": "Hero_301_1069192813.wav",
+    "score": 0.9947
+   },
+   {
+    "no": 25,
+    "scene": "rowspan=\"3\"|攻击（网络主播粉丝量大于8）",
+    "ja": "rowspan=\"3\"|あは！ほ！✝昇天✝",
+    "zh": "rowspan=\"3\"|啊哈！嚯！✝升天✝～",
+    "wav": "Hero_301_1069192813.wav",
+    "score": 0.9947
+   },
+   {
+    "no": 26,
+    "scene": "攻击胜利",
+    "ja": "これからは仲良くしようね〜",
+    "zh": "接下来可要和睦相处哦~",
+    "wav": "Hero_301_277804103.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 27,
+    "scene": "奖励（未使用）",
+    "ja": "脳味噌フワフワしちゃう…",
+    "zh": "脑子都要飘起来了…",
+    "wav": "Hero_301_816073607.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 28,
+    "scene": "胜利",
+    "ja": "この混沌としたインターネットを照らす一筋の光！",
+    "zh": "照亮这混沌互联网的一缕光芒！",
+    "wav": "Hero_301_767883433.wav",
+    "score": 0.9987
+   },
+   {
+    "no": 29,
+    "scene": "最大羁绊解锁（未使用）",
+    "ja": "インターネットに接続されている限り、お前らは超てんちゃんに愛されているんだ！",
+    "zh": "只要还连接着互联网，你们就被超天酱爱着！",
+    "wav": "Hero_301_563254797.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 30,
+    "scene": "rowspan=\"2\"|进入《主播女孩重度依赖》活动",
+    "ja": "アストラル☆パーティー！",
+    "zh": "星引擎☆派对！",
+    "wav": "",
+    "score": 0.059
+   },
+   {
+    "no": 31,
+    "scene": "°♡小天使请安♡°",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/f/fa/Event_KAngel_3.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "ジェルばんは〜",
+    "wav": "",
+    "score": 0.0927
+   },
+   {
+    "no": 32,
+    "scene": "rowspan=\"2\"|刮刮乐（主播女孩重度依赖）",
+    "ja": "すごっ！",
+    "zh": "好厉害！",
+    "wav": "",
+    "score": 0.0874
+   },
+   {
+    "no": 33,
+    "scene": "嘿嘿～",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/7/7b/Event_KAngel_4.ogg\">[[文件:UT_AccountHeadShot_70047.png|30px|link=]]</div>",
+    "zh": "えへへ〜",
+    "wav": "",
+    "score": 0.1376
+   }
+  ]
+ },
+ "302": {
+  "name": "主播女孩",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍（未使用）",
+    "ja": "わたしならできる… できるできるできるできるできるできるできるできるできる！！",
+    "zh": "我能行的……能行能行能行能行能行能行能行能行能行！！",
+    "wav": "Hero_302_302444052.wav",
+    "score": 0.9954
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "頼りにしてるからね。",
+    "zh": "要依靠你哦。",
+    "wav": "Hero_302_845831896.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 3,
+    "scene": "角色入场",
+    "ja": "ここから始まっていくんだ。",
+    "zh": "从这里开始了。",
+    "wav": "Hero_302_838672734.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 4,
+    "scene": "rowspan=\"2\"|使用技能",
+    "ja": "こんな快感、ハマっちゃうかも。",
+    "zh": "这种快感，可能会上瘾呢。",
+    "wav": "Hero_302_697819946.wav",
+    "score": 0.9967
+   },
+   {
+    "no": 5,
+    "scene": "",
+    "ja": "荒らしは滅びてしーまーえ。",
+    "zh": "捣乱者灭亡吧～！",
+    "wav": "Hero_302_990701614.wav",
+    "score": 0.998
+   },
+   {
+    "no": 6,
+    "scene": "rowspan=\"2\"|使用卡牌",
+    "ja": "上手くいくといいな…",
+    "zh": "希望能顺利……",
+    "wav": "Hero_302_337947464.wav",
+    "score": 0.9988
+   },
+   {
+    "no": 7,
+    "scene": "",
+    "ja": "ま、こんなもんでしょう。",
+    "zh": "嘛，就这样吧。",
+    "wav": "Hero_302_634681310.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 8,
+    "scene": "移动",
+    "ja": "ネタを探すぞー。",
+    "zh": "去找素材啦～！",
+    "wav": "Hero_302_989992085.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 9,
+    "scene": "rowspan=\"2\"|欢呼",
+    "ja": "やっぱゲームは楽しいね。",
+    "zh": "果然游戏很有趣呢。",
+    "wav": "Hero_302_8024697.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 10,
+    "scene": "",
+    "ja": "やった。",
+    "zh": "成功了。",
+    "wav": "Hero_302_355520909.wav",
+    "score": 0.9964
+   },
+   {
+    "no": 11,
+    "scene": "rowspan=\"2\"|负面事件",
+    "ja": "パッと吐いちゃう…",
+    "zh": "想吐了……",
+    "wav": "Hero_302_281359670.wav",
+    "score": 0.9961
+   },
+   {
+    "no": 12,
+    "scene": "",
+    "ja": "やば…",
+    "zh": "糟了……",
+    "wav": "Hero_302_14081512.wav",
+    "score": 0.9951
+   },
+   {
+    "no": 13,
+    "scene": "商店",
+    "ja": "スパチャは有効に使わなきゃねー。",
+    "zh": "打赏的钱要有效使用才行呢～！",
+    "wav": "Hero_302_718758034.wav",
+    "score": 0.9989
+   },
+   {
+    "no": 14,
+    "scene": "事件",
+    "ja": "何が出るかな、何が出るかな。",
+    "zh": "会出什么呢？会出什么呢？",
+    "wav": "Hero_302_881078491.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 15,
+    "scene": "升级",
+    "ja": "やったよ。いっぱい褒めて。",
+    "zh": "成功了。多夸夸我。",
+    "wav": "Hero_302_836334940.wav",
+    "score": 0.9979
+   },
+   {
+    "no": 16,
+    "scene": "rowspan=\"3\"|受伤",
+    "ja": "あっ！",
+    "zh": "啊！",
+    "wav": "Hero_302_741006102.wav",
+    "score": 0.9976
+   },
+   {
+    "no": 17,
+    "scene": "",
+    "ja": "うっ！",
+    "zh": "唔！",
+    "wav": "Hero_302_211232653.wav",
+    "score": 0.9913
+   },
+   {
+    "no": 18,
+    "scene": "",
+    "ja": "ひっ！",
+    "zh": "呀！",
+    "wav": "Hero_302_961239047.wav",
+    "score": 0.9942
+   },
+   {
+    "no": 19,
+    "scene": "死亡",
+    "ja": "鬱だ…死ぬ…",
+    "zh": "好抑郁……要死了……",
+    "wav": "Hero_302_1047000874.wav",
+    "score": 0.9975
+   },
+   {
+    "no": 20,
+    "scene": "骰点攻击",
+    "ja": "うざ…",
+    "zh": "烦人……",
+    "wav": "Hero_302_234604060.wav",
+    "score": 0.9977
+   },
+   {
+    "no": 21,
+    "scene": "骰点防御",
+    "ja": "叩かれたくなーい…",
+    "zh": "不想被打……",
+    "wav": "Hero_302_131971235.wav",
+    "score": 0.9988
+   },
+   {
+    "no": 22,
+    "scene": "攻击（默认）",
+    "ja": "こんなんじゃ満たされない…",
+    "zh": "这样可满足不了……",
+    "wav": "Hero_302_523434330.wav",
+    "score": 0.9981
+   },
+   {
+    "no": 23,
+    "scene": "攻击（休闲日常【爱】层数不大于3）",
+    "ja": "どうだ？",
+    "zh": "这招如何？<ref name=\"CasualDailyRef\">现版本当糖糖的骰点为4时，一定会触发“没关系，不会很痛的。”虽然糖糖人设确实很有“4”感，这种触发条件可能是一个bug。</ref>",
+    "wav": "Hero_302_371272276.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 24,
+    "scene": "攻击（休闲日常【爱】层数大于3）",
+    "ja": "大丈夫、痛くないよ。",
+    "zh": "没关系，不会很痛的。<ref name=\"CasualDailyRef\"></ref>",
+    "wav": "Hero_302_587052770.wav",
+    "score": 0.9987
+   },
+   {
+    "no": 25,
+    "scene": "攻击胜利",
+    "ja": "うふふふふ…",
+    "zh": "呵呵呵呵……",
+    "wav": "Hero_302_891558375.wav",
+    "score": 0.9963
+   },
+   {
+    "no": 26,
+    "scene": "奖励（未使用）",
+    "ja": "ゲットだぜ。",
+    "zh": "得到啦。",
+    "wav": "Hero_302_691725325.wav",
+    "score": 0.9978
+   },
+   {
+    "no": 27,
+    "scene": "胜利",
+    "ja": "はぁ…承認欲求が満たされるよ。",
+    "zh": "哈啊……认同感被满足了。",
+    "wav": "Hero_302_70070140.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 28,
+    "scene": "最大羁绊解锁（未使用）",
+    "ja": "ピのこと、本当に、本当に大好きだよ。誰よりも、誰よりも、誰よりも……愛してる。",
+    "zh": "最喜欢阿P了，真的真的最喜欢。比谁都、比谁都、比谁都……爱你。",
+    "wav": "Hero_302_498623556.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 29,
+    "scene": "进入《主播女孩重度依赖》活动",
+    "ja": "やる気出てきたぞー。",
+    "zh": "有干劲啦～！",
+    "wav": "",
+    "score": 0.1515
+   }
+  ]
+ },
+ "304": {
+  "name": "多萝西·海兹",
+  "jp": "",
+  "lines": [
+   {
+    "no": 1,
+    "scene": "角色介绍（未使用）",
+    "ja": "グリッチシティ最かわドロシーちゃんの登場！異論は認めません！",
+    "zh": "格里奇城最可爱的多萝西登场！不允许有异议！",
+    "wav": "Hero_304_941161184.wav",
+    "score": 0.997
+   },
+   {
+    "no": 2,
+    "scene": "角色选择",
+    "ja": "へいへいへーい！あたしを選ぶなんて、お客さんわかってるねー！",
+    "zh": "嘿嘿嘿～！选我，客人你很懂嘛～！",
+    "wav": "Hero_304_559531026.wav",
+    "score": 0.998
+   },
+   {
+    "no": 3,
+    "scene": "角色入场",
+    "ja": "まさかのぉー？ドロシー参上！",
+    "zh": "难道说～？多萝西参上！",
+    "wav": "Hero_304_405581451.wav",
+    "score": 0.9979
+   },
+   {
+    "no": 4,
+    "scene": "rowspan=\"2\"|使用技能",
+    "ja": "へっへー！本気、出しちゃうよ！",
+    "zh": "嘿嘿～！我要动真格的了哦！",
+    "wav": "Hero_304_512784822.wav",
+    "score": 0.9974
+   },
+   {
+    "no": 5,
+    "scene": "见识毁灭化身的力量吧。",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/d/d9/Dorothy_21.ogg\">[[文件:UT_AccountHeadShot_709304.png|30px|link=]]</div>",
+    "zh": "滅びの化身の力を見よ。",
+    "wav": "Hero_304_848530131.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 6,
+    "scene": "rowspan=\"2\"|使用卡牌",
+    "ja": "何が出ちゃうのかなー？",
+    "zh": "会抽出什么呢～？",
+    "wav": "Hero_304_708549607.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 7,
+    "scene": "我的回合！抽卡！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/8/8d/Dorothy_3.ogg\">[[文件:UT_AccountHeadShot_709304.png|30px|link=]]</div>",
+    "zh": "あたしのターン！ドロー！",
+    "wav": "Hero_304_196368874.wav",
+    "score": 0.998
+   },
+   {
+    "no": 8,
+    "scene": "rowspan=\"2\"|移动",
+    "ja": "あたしの運の良さ、見せちゃうよー！",
+    "zh": "让你们见识一下我的好运～！",
+    "wav": "Hero_304_662649116.wav",
+    "score": 0.9978
+   },
+   {
+    "no": 9,
+    "scene": "嗯～去哪儿好呢～？",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/1/19/Dorothy_4.ogg\">[[文件:UT_AccountHeadShot_709304.png|30px|link=]]</div>",
+    "zh": "うーん、どこ行こっかなー。",
+    "wav": "Hero_304_204019342.wav",
+    "score": 0.9991
+   },
+   {
+    "no": 10,
+    "scene": "欢呼",
+    "ja": "やった！ラッキー！",
+    "zh": "太好了！Lucky！",
+    "wav": "Hero_304_27055320.wav",
+    "score": 0.9978
+   },
+   {
+    "no": 11,
+    "scene": "负面事件",
+    "ja": "あちゃー...アンラッキー...",
+    "zh": "啊呀～……真倒霉……",
+    "wav": "Hero_304_250236810.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 12,
+    "scene": "商店",
+    "ja": "ねえねえ、どれがおすすめ？",
+    "zh": "喂喂，哪个最推荐？",
+    "wav": "Hero_304_235546937.wav",
+    "score": 0.9986
+   },
+   {
+    "no": 13,
+    "scene": "事件",
+    "ja": "なんか来るよ？わかるもん！",
+    "zh": "感觉有什么要来了？我知道的！",
+    "wav": "Hero_304_480625499.wav",
+    "score": 0.9983
+   },
+   {
+    "no": 14,
+    "scene": "升级",
+    "ja": "ふぅー、良かったよ。もう一戦やる？",
+    "zh": "呼～太好了。再来一局吗？",
+    "wav": "Hero_304_729171983.wav",
+    "score": 0.9973
+   },
+   {
+    "no": 15,
+    "scene": "rowspan=\"2\"|受伤",
+    "ja": "痛い！",
+    "zh": "好痛！",
+    "wav": "Hero_304_681104952.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 16,
+    "scene": "呀哈！",
+    "ja": "<div class=\"audio-player\" data-src=\"https://static.wikitide.net/astralpartywiki/4/48/Dorothy_25.ogg\">[[文件:UT_AccountHeadShot_709304.png|30px|link=]]</div>",
+    "zh": "ぎゃは！",
+    "wav": "Hero_304_1032653143.wav",
+    "score": 0.9945
+   },
+   {
+    "no": 17,
+    "scene": "死亡",
+    "ja": "うわー！ずるいよー！",
+    "zh": "哇啊——！太狡猾啦～！",
+    "wav": "Hero_304_584171048.wav",
+    "score": 0.998
+   },
+   {
+    "no": 18,
+    "scene": "骰点攻击",
+    "ja": "フルパワーいっくよー！",
+    "zh": "全功率启动咯～！",
+    "wav": "Hero_304_633464614.wav",
+    "score": 0.998
+   },
+   {
+    "no": 19,
+    "scene": "骰点防御",
+    "ja": "今日はそういうプレイ、禁止でーすっ！",
+    "zh": "今天这种玩法——禁止啦～！",
+    "wav": "Hero_304_127636806.wav",
+    "score": 0.9985
+   },
+   {
+    "no": 20,
+    "scene": "攻击",
+    "ja": "ライトニングブレイカー！",
+    "zh": "闪电粉碎者！",
+    "wav": "Hero_304_1031071361.wav",
+    "score": 0.9954
+   },
+   {
+    "no": 21,
+    "scene": "攻击（[[吉尔·斯汀雷|吉尔]]在场且未受击时）",
+    "ja": "いぇーい！",
+    "zh": "耶～！",
+    "wav": "Hero_304_246661386.wav",
+    "score": 0.9984
+   },
+   {
+    "no": 22,
+    "scene": "攻击胜利",
+    "ja": "あたしとやれたなんて、記念になるでしょ？",
+    "zh": "能和我交手，够你纪念一辈子了吧？",
+    "wav": "Hero_304_324855607.wav",
+    "score": 0.9972
+   },
+   {
+    "no": 23,
+    "scene": "奖励（未使用）",
+    "ja": "まだ最推しじゃなかったって事？遅れてるー♪",
+    "zh": "难道之前还没把我当推？太落后啦～♪",
+    "wav": "Hero_304_996469487.wav",
+    "score": 0.9976
+   },
+   {
+    "no": 24,
+    "scene": "胜利",
+    "ja": "こうして、ドロシー伝説に新たなーページが刻まれたのだった。",
+    "zh": "于是，多萝西传说又翻开了新的一页！",
+    "wav": "Hero_304_211831993.wav",
+    "score": 0.9982
+   },
+   {
+    "no": 25,
+    "scene": "最大羁绊解锁（未使用）",
+    "ja": "えっと、次はどう攻めようかなぁ?",
+    "zh": "嗯……接下来该怎么进攻呢～？",
+    "wav": "Hero_304_382320736.wav",
+    "score": 0.9981
    }
   ]
  }
