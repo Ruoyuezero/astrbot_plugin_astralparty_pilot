@@ -904,18 +904,18 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
     main = forms[0]
     multi = len(forms) > 1
 
-    W, PAD = 640, 28
+    PAD, LW, RW = 28, 380, 584
+    W = PAD + LW + PAD + RW + 2 * PAD
+
     img = None
     for f in forms:
         img = _open(artlib.monster_portrait(f.get("no")))
         if img:
             break
-    img_h = 0
     if img:
-        img = _fit(img, W - 2 * 10, 660)
-        img_h = img.height + 14
+        img = _fit(img, LW, 1200)
 
-    blocks = Blocks(W, PAD, PAD)
+    blocks = Blocks(RW + 2 * PAD, PAD, PAD)
     blocks.items.append(("t", main["name"], _font(34, True), TITLE, PAD, blocks.y, 46))
     blocks.y += 46
 
@@ -1002,22 +1002,25 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
         blocks.text("、".join(maps), _font(16), MUTE, line_h=27)
 
     panel_h = blocks.y + PAD
-    total_h = img_h + panel_h
+    total_h = max(panel_h, (img.height + 2 * PAD) if img else 0, 420)
     canvas = Image.new("RGB", (W, total_h), BG)
     draw = ImageDraw.Draw(canvas)
-    if img:
-        canvas.paste(img, ((W - img.width) // 2, 0), img)
-    panel_top = img_h
-    draw.rectangle([0, panel_top, W, total_h], fill=PANEL_BG)
-    draw.line([0, panel_top, W, panel_top], fill=RULE)
 
-    moved = Blocks(W, PAD, panel_top + PAD)
-    for kind, s, font, color, x, y, h in blocks.items:
-        yy = y + panel_top
+    # 左栏：立绘（垂直居中）
+    if img:
+        canvas.paste(img, (PAD + (LW - img.width) // 2,
+                           max(PAD, (total_h - img.height) // 2)), img)
+
+    # 右栏：说明面板
+    px = PAD + LW + PAD
+    draw.rectangle([px, 0, W - PAD // 2, total_h], fill=PANEL_BG, outline=RULE)
+
+    moved = Blocks(RW + 2 * PAD, PAD, 0)
+    for kind, s_, font, color, x, y, h in blocks.items:
         if kind == "table":
-            _stats_table(draw, x, yy, s, W - 2 * PAD)
+            _stats_table(draw, x + px, y, s_, RW)
         else:
-            moved.items.append((kind, s, font, color, x, yy, h))
+            moved.items.append((kind, s_, font, color, x + px, y, h))
     moved.draw(canvas, draw)
 
     canvas.save(out_path, "PNG")
