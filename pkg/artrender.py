@@ -917,14 +917,18 @@ def _stats_table(draw, x: int, y: int, stats: dict, width: int, canvas=None) -> 
     draw.rectangle([x, y, x + width, y + row_h], fill=(247, 245, 240))
     head = "难度", "攻击", "防御", "生命"
     cx = x
+    centers = []          # 每列表头「图标 + 文字」的视觉中心，数值按这个居中
     for i, t in enumerate(head):
         tx = cx + 8
+        block_w = hf.getlength(t)
         if i > 0:
             ic = _stat_icon(t)
             if ic is not None and canvas is not None:
                 canvas.paste(ic, (int(cx + 6), int(y + 3)), ic)
                 tx = cx + 6 + ic.width + 4
+                block_w = ic.width + 4 + hf.getlength(t)
         draw.text((tx, y + 4), t, font=hf, fill=MUTE)
+        centers.append(cx + 6 + block_w / 2 if i > 0 else None)
         cx += col_w[i]
     yy = y + row_h
     for d in order:
@@ -933,7 +937,10 @@ def _stats_table(draw, x: int, y: int, stats: dict, width: int, canvas=None) -> 
         cx = x
         vals = [d, str(s.get("atk")), str(s.get("def")), str(s.get("hp"))]
         for i, v in enumerate(vals):
-            draw.text((cx + 8, yy + 4), v, font=f, fill=TITLE if i == 0 else BODY)
+            if i == 0 or centers[i] is None:
+                draw.text((cx + 8, yy + 4), v, font=f, fill=TITLE if i == 0 else BODY)
+            else:
+                draw.text((centers[i], yy + 3), v, font=f, fill=BODY, anchor="ma")
             cx += col_w[i]
         yy += row_h
     draw.rectangle([x, y, x + width, yy], outline=RULE)
