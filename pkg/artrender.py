@@ -866,8 +866,32 @@ def render_monster_list(out_path: str, cols: int = 6) -> str:
 
 
 # ---------------------------------------------------------------- 怪物简介卡 ----
-def _stats_table(draw, x: int, y: int, stats: dict, width: int) -> int:
-    """五档数值表：难度 / 攻 / 防 / 血。返回占用高度。"""
+_STAT_ICONS = {
+    "攻击": ("relic", "UT_Relic_Attack.png"),
+    "防御": ("relic", "UT_Relic_Defend.png"),
+    "生命": ("relic", "UT_Relic_Hp.png"),
+}
+_STAT_ICON_CACHE: dict = {}
+
+
+def _stat_icon(name: str, size: int = 18):
+    """攻/防/血小图标（游戏内筹码属性图标）。"""
+    if name in _STAT_ICON_CACHE:
+        return _STAT_ICON_CACHE[name]
+    cat, fn = _STAT_ICONS.get(name, ("", ""))
+    im = None
+    if cat:
+        p = artlib.icon(cat, fn)
+        if p:
+            im = _open(p)
+            if im:
+                im = _fit(im, size, size)
+    _STAT_ICON_CACHE[name] = im
+    return im
+
+
+def _stats_table(draw, x: int, y: int, stats: dict, width: int, canvas=None) -> int:
+    """五档数值表：难度 / 攻 / 防 / 血（攻防血带图标）。返回占用高度。"""
     order = [d for d in ("普通", "困难", "噩梦", "疯狂", "极限") if d in stats]
     if not order:
         return 0
@@ -879,7 +903,13 @@ def _stats_table(draw, x: int, y: int, stats: dict, width: int) -> int:
     head = "难度", "攻击", "防御", "生命"
     cx = x
     for i, t in enumerate(head):
-        draw.text((cx + 8, y + 4), t, font=hf, fill=MUTE)
+        tx = cx + 8
+        if i > 0:
+            ic = _stat_icon(t)
+            if ic is not None and canvas is not None:
+                canvas.paste(ic, (int(cx + 6), int(y + 3)), ic)
+                tx = cx + 6 + ic.width + 4
+        draw.text((tx, y + 4), t, font=hf, fill=MUTE)
         cx += col_w[i]
     yy = y + row_h
     for d in order:
@@ -1035,7 +1065,7 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
     moved = Blocks(RW + 2 * PAD, PAD, 0)
     for kind, s_, font, color, x, y, h in blocks.items:
         if kind == "table":
-            _stats_table(draw, x + px, y, s_, RW)
+            _stats_table(draw, x + px, y, s_, RW, canvas)
         else:
             moved.items.append((kind, s_, font, color, x + px, y, h))
     moved.draw(canvas, draw)
