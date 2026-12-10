@@ -949,7 +949,7 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
         if not lines:
             return
         blocks.heading(title, before=12 if multi else 14)
-        for line in lines[:6]:
+        for line in lines[:8]:
             blocks.text("· " + line, _font(18), BODY, line_h=30, indent=6)
 
     for idx, f in enumerate(forms):
