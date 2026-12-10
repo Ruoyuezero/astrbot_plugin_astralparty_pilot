@@ -928,8 +928,7 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
     blocks.y += 46
 
     sub = []
-    if not multi and main.get("title") and main["title"] != main["name"]:
-        sub.append(f"《{main['title']}》")
+    # 称号不再显示（主人要求）：只留编号与形态标签
     nos = " / ".join(str(f.get("no")) for f in forms if f.get("no"))
     if nos:
         sub.append(f"No.{nos}")
