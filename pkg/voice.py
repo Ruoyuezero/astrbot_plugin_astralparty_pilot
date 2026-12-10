@@ -20,12 +20,20 @@ import time
 
 from . import datapaths
 
-TEMP_AUDIO = "temp/audio"          # 实时解包缓存（相对 data 目录）
+TEMP_AUDIO = "temp/audio"          # 实时解包缓存（相对 data 目录，每天清）
+CACHE_AUDIO = "audio_cache"        # 常驻缓存（不从清理，放在 data 目录下）
 BANK_CACHE: dict[str, dict] = {}   # bundle_path -> {media_id: (off, size, bnk_bytes)}
 
 
 def temp_root() -> str:
     d = datapaths.path(*TEMP_AUDIO.split("/"))
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def cache_root() -> str:
+    """常驻音频缓存目录（不会被 cleanup_stale 清掉）。"""
+    d = datapaths.path(*CACHE_AUDIO.split("/"))
     os.makedirs(d, exist_ok=True)
     return d
 
@@ -284,7 +292,11 @@ def ensure_wav(wav_name: str) -> str | None:
     if home:
         for ext in (".wav", ".mp3"):
             candidates.append(os.path.join(home, "audio", bank, f"{mid}{ext}"))
-    # 2) 临时缓存
+    # 2) 常驻缓存（audio_cache，不会被清理）
+    cdir = cache_root()
+    for ext in (".wav", ".mp3"):
+        candidates.append(os.path.join(cdir, bank, f"{mid}{ext}"))
+    # 3) 临时缓存
     tdir = temp_root()
     for ext in (".wav", ".mp3"):
         candidates.append(os.path.join(tdir, bank, f"{mid}{ext}"))
