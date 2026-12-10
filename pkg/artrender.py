@@ -319,7 +319,10 @@ class Blocks:
 
             elif kind == "coin":
                 # 星币图标 + 数字（赏金）
-                icon_p = artlib.icon("misc", "coin.png")
+                # 星币图标：游戏内货币图标（misc/UT_Item_Currency_1.png，金色 160×160）
+                # 退回旧的 misc/coin.png（1024×1024 的立体硬币贴图，偏暗）
+                icon_p = artlib.icon("misc", "UT_Item_Currency_1.png") or \
+                    artlib.icon("misc", "coin.png")
                 im = _open(icon_p) if icon_p else None
                 size = 22
                 if im:
