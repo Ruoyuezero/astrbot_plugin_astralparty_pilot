@@ -321,8 +321,7 @@ class Blocks:
                 # 星币图标 + 数字（赏金）
                 # 星币图标：优先用插件自带 assets/coin.png（主人 p 过的圆圈+星星），
                 # 没有再退回游戏素材 misc/coin.png
-                _here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-                _own = os.path.join(_here, "assets", "coin.png")
+                _own = os.path.join(_OWN_ICON_DIR, "coin.png")
                 icon_p = _own if os.path.exists(_own) else artlib.icon("misc", "coin.png")
                 im = _open(icon_p) if icon_p else None
                 size = 22
@@ -875,18 +874,33 @@ _STAT_ICONS = {
 _STAT_ICON_CACHE: dict = {}
 
 
+_OWN_ICON_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+
+
+def _own_icon(fn: str, size: int):
+    """插件自带图标（主人 p 好的），没有就返回 None。"""
+    p = os.path.join(_OWN_ICON_DIR, fn)
+    if not os.path.exists(p):
+        return None
+    im = _open(p)
+    return _fit(im, size, size) if im else None
+
+
 def _stat_icon(name: str, size: int = 18):
-    """攻/防/血小图标（游戏内筹码属性图标）。"""
+    """攻/防/血小图标：优先插件自带 assets/{atk,def,hp}.png，退回游戏筹码图标。"""
     if name in _STAT_ICON_CACHE:
         return _STAT_ICON_CACHE[name]
-    cat, fn = _STAT_ICONS.get(name, ("", ""))
-    im = None
-    if cat:
-        p = artlib.icon(cat, fn)
-        if p:
-            im = _open(p)
-            if im:
-                im = _fit(im, size, size)
+    own = {"攻击": "atk.png", "防御": "def.png", "生命": "hp.png"}.get(name, "")
+    im = _own_icon(own, size) if own else None
+    if im is None:
+        cat, fn = _STAT_ICONS.get(name, ("", ""))
+        if cat:
+            p = artlib.icon(cat, fn)
+            if p:
+                im = _open(p)
+                if im:
+                    im = _fit(im, size, size)
     _STAT_ICON_CACHE[name] = im
     return im
 
