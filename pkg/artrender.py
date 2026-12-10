@@ -317,6 +317,14 @@ class Blocks:
             if kind == "t":
                 draw.text((x, y), s, font=font, fill=color)
 
+            elif kind == "coin":
+                # 星币图标 + 数字（赏金）
+                icon_p = artlib.icon("misc", "coin.png")
+                im = _open(icon_p) if icon_p else None
+                size = 22
+                if im:
+                    canvas.paste(_fit(im, size, size), (int(x), int(y)), _fit(im, size, size))
+                draw.text((x + size + 4, y), str(s), font=_font(17, True), fill=GOLD)
             elif kind == "r":
                 # 两栏布局时 items 的 x 已被整体右移，横线也要跟着走，
                 # 否则会从画布最左边画起、横穿立绘
@@ -928,7 +936,13 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
     if multi:
         sub.append(" / ".join(_form_label(f) or "敌方形态" for f in forms))
     if sub:
-        blocks.items.append(("t", "  ".join(sub), _font(19, True), ACCENT, PAD, blocks.y, 30))
+        sub_text = "  ".join(sub)
+        sub_font = _font(19, True)
+        blocks.items.append(("t", sub_text, sub_font, ACCENT, PAD, blocks.y, 30))
+        coin = str(main.get("coin") or "").strip()
+        if coin and coin not in ("/", "-"):
+            cx = PAD + sub_font.getlength(sub_text) + 10
+            blocks.items.append(("coin", coin, None, None, cx, blocks.y + 3, 26))
         blocks.y += 30
 
     note = artlib.art_note(main.get("no"))
@@ -1029,14 +1043,12 @@ def render_monster_card(m: dict, out_path: str, difficulty: str = "普通",
 
 
 def _form_meta_lines(f: dict) -> list[str]:
-    """标签 / 赏金这类小字行。"""
-    out = []
-    if f.get("tags"):
-        out.append("标签：" + "、".join(f["tags"]))
-    coin = str(f.get("coin") or "").strip()
-    if coin and coin not in ("/", "-"):
-        out.append(f"赏金：{coin}")
-    return out
+    """表头小字行。
+
+    标签 / 赏金不再单独列：赏金改成星币图标放在 No. 后面（见 render_monster_card），
+    标签也不再显示。
+    """
+    return []
 
 
 # ---------------------------------------------------------------- 立绘总览 ----
