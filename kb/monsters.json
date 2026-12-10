@@ -4251,7 +4251,10 @@
   },
   "coin": "/",
   "tags": [],
-  "mech": [],
+  "mech": [
+   "会主动攻击。",
+   "可以反击。"
+  ],
   "active": "决斗魔弹",
   "active_cd": "",
   "active_desc": [
@@ -4305,7 +4308,10 @@
   },
   "coin": "/",
   "tags": [],
-  "mech": [],
+  "mech": [
+   "会主动攻击。",
+   "可以反击。"
+  ],
   "active": "位阶魔法",
   "active_cd": "",
   "active_desc": [
