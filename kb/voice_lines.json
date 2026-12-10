@@ -8001,248 +8001,256 @@
     "scene": "角色介绍",
     "ja": "新しい下働きか？働きぶりを見極めてやる。私に仕えることを光栄に思うがよい",
     "zh": "哦？新的下属吗？看你表现了，侍奉我的代价，可是很高的。",
-    "wav": "voice_116_256050523.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_1.wav",
+    "score": 1.0
    },
    {
     "no": 2,
     "scene": "角色选择",
     "ja": "私の力が必要か？",
     "zh": "本小姐……",
-    "wav": "voice_116_680100988.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_2.wav",
+    "score": 1.0
    },
    {
     "no": 3,
     "scene": "角色入场",
     "ja": "煩わしいな",
     "zh": "必须我本人来吗？",
-    "wav": "voice_116_460898999.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_3.wav",
+    "score": 1.0
    },
    {
     "no": 4,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用技能",
     "ja": "私を追い詰めるからだ",
     "zh": "最近生意如何？",
-    "wav": "voice_116_855164172.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_4.wav",
+    "score": 1.0
    },
    {
     "no": 5,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用技能",
     "ja": "絶望を感じさせてやろう",
     "zh": "好久不见了。",
-    "wav": "voice_116_291263282.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_5.wav",
+    "score": 1.0
    },
    {
     "no": 6,
-    "scene": "rowspan=\"2\" | 使用技能",
+    "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "それはどうかな",
     "zh": "这是你逼我的！",
-    "wav": "voice_116_449779454.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_6.wav",
+    "score": 1.0
    },
    {
     "no": 7,
-    "scene": "rowspan=\"2\" | 使用技能",
+    "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "これで良いな？",
     "zh": "会让你感受绝望的！",
-    "wav": "voice_116_954086804.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_7.wav",
+    "score": 1.0
    },
    {
     "no": 8,
-    "scene": "rowspan=\"2\" | 使用卡牌",
+    "scene": "rowspan=\"2\" | 移动",
     "ja": "どこまで行くのだ？",
     "zh": "那可不一定。",
-    "wav": "voice_116_680839166.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_8.wav",
+    "score": 1.0
    },
    {
     "no": 9,
-    "scene": "rowspan=\"2\" | 使用卡牌",
+    "scene": "rowspan=\"2\" | 移动",
     "ja": "私にとっては造作もないことだ",
     "zh": "这样行不行？",
-    "wav": "voice_116_898734575.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_9.wav",
+    "score": 1.0
    },
    {
     "no": 10,
-    "scene": "rowspan=\"2\" | 移动",
+    "scene": "rowspan=\"2\" | 欢呼",
     "ja": "やったぞ！",
     "zh": "移步何处？",
-    "wav": "voice_116_744269519.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_10.wav",
+    "score": 1.0
    },
    {
     "no": 11,
-    "scene": "rowspan=\"2\" | 移动",
+    "scene": "rowspan=\"2\" | 欢呼",
     "ja": "悪くない",
     "zh": "用走的吗？",
-    "wav": "voice_116_942213084.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_11.wav",
+    "score": 1.0
    },
    {
     "no": 12,
-    "scene": "rowspan=\"2\" | 欢呼",
+    "scene": "rowspan=\"2\" | 负面事件",
     "ja": "忌々しい",
     "zh": "不赖。",
-    "wav": "voice_116_510116077.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_12.wav",
+    "score": 1.0
    },
    {
     "no": 13,
-    "scene": "rowspan=\"2\" | 欢呼",
+    "scene": "rowspan=\"2\" | 负面事件",
     "ja": "なんたることだ",
     "zh": "嗯哼哼。",
-    "wav": "voice_116_868773924.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_13.wav",
+    "score": 1.0
    },
    {
     "no": 14,
-    "scene": "rowspan=\"2\" | 负面事件",
+    "scene": "商店",
     "ja": "早く済ませるぞ。はぁ",
     "zh": "怎么会这样……",
-    "wav": "voice_116_159738862.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_14.wav",
+    "score": 1.0
    },
    {
     "no": 15,
-    "scene": "rowspan=\"2\" | 负面事件",
+    "scene": "事件",
     "ja": "未知なるものか",
     "zh": "可恶……",
-    "wav": "voice_116_372770082.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_15.wav",
+    "score": 1.0
    },
    {
     "no": 16,
-    "scene": "商店",
+    "scene": "升级",
     "ja": "このくらい当然だ",
     "zh": "这店……算了，赶快买点东西吧。",
-    "wav": "voice_116_327397832.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_16.wav",
+    "score": 1.0
    },
    {
     "no": 17,
-    "scene": "事件",
+    "scene": "rowspan=\"3\" | 受伤",
     "ja": "んは",
     "zh": "不喜欢未知。",
-    "wav": "voice_116_281767643.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_17.wav",
+    "score": 1.0
    },
    {
     "no": 18,
-    "scene": "升级",
+    "scene": "rowspan=\"3\" | 受伤",
     "ja": "チッ！",
     "zh": "这是应该的。",
-    "wav": "voice_116_54026280.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_18.wav",
+    "score": 1.0
    },
    {
     "no": 19,
     "scene": "rowspan=\"3\" | 受伤",
     "ja": "ファァ！",
     "zh": "呀！",
-    "wav": "voice_116_636920704.wav",
+    "wav": "voice_116_jp_19.wav",
     "score": 1.0
    },
    {
     "no": 20,
-    "scene": "rowspan=\"3\" | 受伤",
+    "scene": "死亡",
     "ja": "まさか、ありえぬ",
     "zh": "嗯！",
-    "wav": "",
-    "score": 0.0376
+    "wav": "voice_116_jp_20.wav",
+    "score": 1.0
    },
    {
     "no": 21,
-    "scene": "rowspan=\"3\" | 受伤",
+    "scene": "骰点攻击",
     "ja": "私の手を煩わせるな",
     "zh": "欸——！",
-    "wav": "",
-    "score": 0.0268
+    "wav": "voice_116_jp_21.wav",
+    "score": 1.0
    },
    {
     "no": 22,
-    "scene": "死亡",
+    "scene": "骰点防御",
     "ja": "手を引くなら今のうちだぞ",
     "zh": "怎么……可能……",
-    "wav": "voice_116_1016191336.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_22.wav",
+    "score": 1.0
    },
    {
     "no": 23,
-    "scene": "骰点攻击",
+    "scene": "攻击<br>（默认）",
     "ja": "そら！",
     "zh": "自己动手吗？",
-    "wav": "voice_116_842976051.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_23.wav",
+    "score": 1.0
    },
    {
     "no": 24,
-    "scene": "骰点防御",
+    "scene": "攻击<br>（祭典礼服、暮色魔女）",
     "ja": "決めるわ",
     "zh": "现在收手还不迟。",
-    "wav": "voice_116_16868859.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_24.wav",
+    "score": 1.0
    },
    {
     "no": 25,
-    "scene": "攻击<br>（默认）",
+    "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "態度を改めよ",
     "zh": "呵——！",
-    "wav": "voice_116_531167939.wav",
+    "wav": "voice_116_jp_25.wav",
     "score": 1.0
    },
    {
     "no": 26,
-    "scene": "攻击<br>（祭典礼服、暮色魔女）",
+    "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "もう少しまともなやつはいないのか？",
     "zh": "快点结束吧！",
-    "wav": "voice_116_189927878.wav",
+    "wav": "voice_116_jp_26.wav",
     "score": 1.0
    },
    {
     "no": 27,
-    "scene": "rowspan=\"2\" | 攻击胜利",
+    "scene": "奖励（未使用）",
     "ja": "大袈裟な、大したことではない",
     "zh": "下辈子长点心眼！",
-    "wav": "voice_116_275048166.wav",
+    "wav": "voice_116_jp_27.wav",
     "score": 1.0
    },
    {
     "no": 28,
-    "scene": "rowspan=\"2\" | 攻击胜利",
+    "scene": "胜利",
     "ja": "私にとっては造作もないことだ",
     "zh": "就没有稍微像样一点的吗？",
-    "wav": "voice_116_441330807.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_28.wav",
+    "score": 1.0
    },
    {
     "no": 29,
-    "scene": "奖励（未使用）",
+    "scene": "最大羁绊解锁",
     "ja": "このレベルに到達したのは其方だけ。大したものよ、ますます目が離せぬわ",
     "zh": "这点小成就，就不必大张旗鼓了。",
-    "wav": "voice_116_492869520.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_29.wav",
+    "score": 1.0
    },
    {
     "no": 30,
-    "scene": "胜利",
+    "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
     "ja": "やったぞ！",
     "zh": "对我来说，易如反掌！",
-    "wav": "voice_116_938621236.wav",
+    "wav": "voice_116_jp_30.wav",
     "score": 1.0
    },
    {
     "no": 31,
-    "scene": "最大羁绊解锁",
+    "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
     "ja": "良いそう",
     "zh": "你是唯一达到这个高度的人，了不起。我越来越对你刮目相看了。今后的日子，也要陪着我一起哦，跟班。",
-    "wav": "voice_116_870585488.wav",
-    "score": 0.9999
+    "wav": "voice_116_jp_31.wav",
+    "score": 1.0
+   },
+   {
+    "no": 32,
+    "scene": "rowspan=\"3\" | 刮刮乐（梦想号大作战）",
+    "ja": "んん",
+    "zh": "",
+    "wav": "voice_116_jp_32.wav",
+    "score": 1.0
    }
   ]
  },
@@ -8255,264 +8263,232 @@
     "scene": "角色介绍",
     "ja": "セイド・モーゼス。太奏アートミュージアムの時計修復師さ。君とはあんまり仕事で関わらないけど、覚えておいて。",
     "zh": "赛迪·摩西，【太秦艺术馆】的兼职机械修复师。虽然我们工作没有什么交集，但还是请多多指教了。",
-    "wav": "voice_125_969760191.wav",
-    "score": 0.9987
+    "wav": "voice_125_jp_1.wav",
+    "score": 1.0
    },
    {
     "no": 2,
     "scene": "角色选择",
     "ja": "二梃のリズム、刻もうか。",
     "zh": "双枪华尔兹。",
-    "wav": "voice_125_193156208.wav",
-    "score": 0.9982
+    "wav": "voice_125_jp_2.wav",
+    "score": 1.0
    },
    {
     "no": 3,
     "scene": "角色入场",
     "ja": "狙い通り、ズバっと決めようか。",
     "zh": "按时才是完成任务的第一步。",
-    "wav": "voice_125_214611581.wav",
-    "score": 0.9978
+    "wav": "voice_125_jp_3.wav",
+    "score": 1.0
    },
    {
     "no": 4,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用技能",
     "ja": "狂いのない世界へ、ようこそ。",
     "zh": "哟，美女~",
-    "wav": "voice_125_176256254.wav",
-    "score": 0.999
+    "wav": "voice_125_jp_4.wav",
+    "score": 1.0
    },
    {
     "no": 5,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用技能",
     "ja": "加速開始、ずれるなよ。",
     "zh": "不要老是针对我啊。",
-    "wav": "voice_125_889235908.wav",
-    "score": 0.9984
+    "wav": "voice_125_jp_5.wav",
+    "score": 1.0
    },
    {
     "no": 6,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "狙った以上、外さないだけさ。",
     "zh": "要不要我陪你玩游戏？",
-    "wav": "voice_125_1056135129.wav",
-    "score": 0.9986
+    "wav": "voice_125_jp_6.wav",
+    "score": 1.0
    },
    {
     "no": 7,
-    "scene": "角色入场（在场时）",
+    "scene": "rowspan=\"2\" | 使用卡牌",
     "ja": "誤算なし、完璧だ。",
     "zh": "不要老抓我床单啦。",
-    "wav": "voice_125_527246452.wav",
-    "score": 0.9982
+    "wav": "voice_125_jp_7.wav",
+    "score": 1.0
    },
    {
     "no": 8,
-    "scene": "rowspan=\"2\" | 使用技能",
+    "scene": "rowspan=\"2\" | 移动",
     "ja": "時の律に従って。",
     "zh": "精准，快速，完美！",
-    "wav": "voice_125_277753463.wav",
-    "score": 0.9986
+    "wav": "voice_125_jp_8.wav",
+    "score": 1.0
    },
    {
     "no": 9,
-    "scene": "rowspan=\"2\" | 使用技能",
+    "scene": "rowspan=\"2\" | 移动",
     "ja": "静かに動こう。",
     "zh": "感受一下什么是精准吧！",
-    "wav": "voice_125_980568331.wav",
-    "score": 0.9983
+    "wav": "voice_125_jp_9.wav",
+    "score": 1.0
    },
    {
     "no": 10,
-    "scene": "rowspan=\"2\" | 使用卡牌",
+    "scene": "rowspan=\"2\" | 欢呼",
     "ja": "運も実力のうちさ。",
     "zh": "精准无误。",
-    "wav": "voice_125_420050019.wav",
-    "score": 0.999
+    "wav": "voice_125_jp_10.wav",
+    "score": 1.0
    },
    {
     "no": 11,
-    "scene": "rowspan=\"2\" | 使用卡牌",
+    "scene": "rowspan=\"2\" | 欢呼",
     "ja": "いいね。",
     "zh": "枪炮无眼。",
-    "wav": "voice_125_543253564.wav",
-    "score": 0.998
+    "wav": "voice_125_jp_11.wav",
+    "score": 1.0
    },
    {
     "no": 12,
-    "scene": "rowspan=\"2\" | 移动",
+    "scene": "rowspan=\"2\" | 负面事件",
     "ja": "(溜息) これじゃあ優雅さゼロだね。",
     "zh": "如钟表一般精密。",
-    "wav": "voice_125_495247461.wav",
-    "score": 0.9985
+    "wav": "voice_125_jp_12.wav",
+    "score": 1.0
    },
    {
     "no": 13,
-    "scene": "rowspan=\"2\" | 移动",
+    "scene": "rowspan=\"2\" | 负面事件",
     "ja": "油断するとすぐこれだ。",
     "zh": "悄悄地接近。",
-    "wav": "voice_125_900296522.wav",
-    "score": 0.9982
+    "wav": "voice_125_jp_13.wav",
+    "score": 1.0
    },
    {
     "no": 14,
-    "scene": "rowspan=\"2\" | 欢呼",
+    "scene": "商店",
     "ja": "遊び道具は、手を抜けないから。",
     "zh": "嗯……",
-    "wav": "voice_125_853587673.wav",
-    "score": 0.9995
+    "wav": "voice_125_jp_14.wav",
+    "score": 1.0
    },
    {
     "no": 15,
-    "scene": "rowspan=\"2\" | 欢呼",
+    "scene": "事件",
     "ja": "なんだこれ？でも、悪くない流れかも。",
     "zh": "运气，也是实力。",
-    "wav": "voice_125_974531966.wav",
-    "score": 0.9988
+    "wav": "voice_125_jp_15.wav",
+    "score": 1.0
    },
    {
     "no": 16,
-    "scene": "rowspan=\"2\" | 负面事件",
+    "scene": "升级",
     "ja": "「迷いなく正確に」それが僕の流儀さ。",
     "zh": "大意了。",
-    "wav": "voice_125_420358537.wav",
-    "score": 0.9963
+    "wav": "voice_125_jp_16.wav",
+    "score": 1.0
    },
    {
     "no": 17,
-    "scene": "rowspan=\"2\" | 负面事件",
+    "scene": "rowspan=\"2\" | 受伤",
     "ja": "うっ！",
     "zh": "这一点都不优雅。",
-    "wav": "voice_125_903767307.wav",
-    "score": 0.996
+    "wav": "voice_125_jp_17.wav",
+    "score": 1.0
    },
    {
     "no": 18,
-    "scene": "rowspan=\"2\" | 商店",
+    "scene": "rowspan=\"2\" | 受伤",
     "ja": "くっ！",
     "zh": "工作上的工具可不能少。",
-    "wav": "voice_125_178168761.wav",
-    "score": 0.9988
+    "wav": "voice_125_jp_18.wav",
+    "score": 1.0
    },
    {
     "no": 19,
-    "scene": "rowspan=\"2\" | 商店",
+    "scene": "死亡",
     "ja": "くっ、精度...変えた代償か...",
     "zh": "只买必需品。",
-    "wav": "voice_125_759086271.wav",
-    "score": 0.9974
+    "wav": "voice_125_jp_19.wav",
+    "score": 1.0
    },
    {
     "no": 20,
-    "scene": "事件",
+    "scene": "rowspan=\"2\" | 骰点攻击",
     "ja": "シグナルコール、スタート。",
     "zh": "说不定是好事。",
-    "wav": "voice_125_713865287.wav",
-    "score": 0.998
+    "wav": "voice_125_jp_20.wav",
+    "score": 1.0
    },
    {
     "no": 21,
-    "scene": "升级",
+    "scene": "rowspan=\"2\" | 骰点攻击",
     "ja": "怒りの律動、二挺で奏でよう。",
     "zh": "从不拖沓，精准完成。这是我的座右铭。",
-    "wav": "voice_125_325527248.wav",
-    "score": 0.9987
+    "wav": "voice_125_jp_21.wav",
+    "score": 1.0
    },
    {
     "no": 22,
-    "scene": "rowspan=\"2\" | 受伤",
+    "scene": "骰点防御",
     "ja": "僕に当てたいなら、もっと腕を磨かないとね。",
     "zh": "欸！",
-    "wav": "",
-    "score": 0.0586
+    "wav": "voice_125_jp_22.wav",
+    "score": 1.0
    },
    {
     "no": 23,
-    "scene": "rowspan=\"2\" | 受伤",
+    "scene": "攻击<br>（默认、特殊委派）",
     "ja": "ふっ！",
     "zh": "呃唉……",
-    "wav": "",
-    "score": 0.0325
+    "wav": "voice_125_jp_23.wav",
+    "score": 1.0
    },
    {
     "no": 24,
-    "scene": "死亡",
+    "scene": "攻击<br>（羁绊皮肤）",
     "ja": "(鼻歌)",
     "zh": "大……大意的……代价……",
-    "wav": "voice_125_1024242965.wav",
-    "score": 0.997
+    "wav": "voice_125_jp_24.wav",
+    "score": 1.0
    },
    {
     "no": 25,
-    "scene": "骰点攻击",
+    "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "勝負の時点で、運は決まってたのさ。",
     "zh": "计时开始。",
-    "wav": "voice_125_660817433.wav",
-    "score": 0.993
+    "wav": "voice_125_jp_25.wav",
+    "score": 1.0
    },
    {
     "no": 26,
-    "scene": "骰点防御",
+    "scene": "rowspan=\"2\" | 攻击胜利",
     "ja": "結果は、最初から見えていた。",
     "zh": "看我精准防御。",
-    "wav": "voice_125_723659569.wav",
-    "score": 0.9966
+    "wav": "voice_125_jp_26.wav",
+    "score": 1.0
    },
    {
     "no": 27,
-    "scene": "攻击<br>（默认、特殊委派）",
+    "scene": "奖励（未使用）",
     "ja": "心と機構は狂いなく一体、それが美しいのさ。",
     "zh": "嘿！",
-    "wav": "voice_125_130896191.wav",
-    "score": 0.999
+    "wav": "voice_125_jp_27.wav",
+    "score": 1.0
    },
    {
     "no": 28,
-    "scene": "攻击<br>（羁绊皮肤）",
+    "scene": "胜利",
     "ja": "計算通り、美しく決まったね。",
     "zh": "嗯……",
-    "wav": "voice_125_853587673.wav",
-    "score": 0.9995
+    "wav": "voice_125_jp_28.wav",
+    "score": 1.0
    },
    {
     "no": 29,
-    "scene": "rowspan=\"2\" | 攻击胜利",
+    "scene": "最大羁绊解锁",
     "ja": "僕の秘密を知ったって事は、もう君も立派な相棒ってワケだ。これからも、頼りにしてるよ。",
     "zh": "遇到我是你点背。",
-    "wav": "voice_125_563194413.wav",
-    "score": 0.9989
-   },
-   {
-    "no": 30,
-    "scene": "rowspan=\"2\" | 攻击胜利",
-    "ja": "",
-    "zh": "就如结果一样。",
-    "wav": "voice_125_1012100599.wav",
-    "score": 0.9991
-   },
-   {
-    "no": 31,
-    "scene": "奖励（未使用）",
-    "ja": "",
-    "zh": "枪人合一，如同钟表走动般完美。",
-    "wav": "voice_125_552334830.wav",
-    "score": 0.9989
-   },
-   {
-    "no": 32,
-    "scene": "胜利",
-    "ja": "",
-    "zh": "从不拖沓，精准完成。这是我的座右铭。",
-    "wav": "voice_125_325527248.wav",
-    "score": 0.9987
-   },
-   {
-    "no": 33,
-    "scene": "最大羁绊解锁",
-    "ja": "",
-    "zh": "既然已经知晓了我的一切，那么作为老搭档，就得替我好好地保密了。未来还有好长一段时间呢。",
-    "wav": "voice_125_137576652.wav",
-    "score": 0.9985
+    "wav": "voice_125_jp_29.wav",
+    "score": 1.0
    }
   ]
  },
