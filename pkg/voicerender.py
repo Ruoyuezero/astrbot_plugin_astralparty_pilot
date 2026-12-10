@@ -141,7 +141,7 @@ def render(out_path: str, hid: str, name: str, lines: list[dict]) -> str:
     pad = 12
     rows = (len(lines) + cols - 1) // cols
     W = pad * 2 + cols * cell_w + (cols - 1) * pad
-    H = pad * 2 + 34 + rows * (cell_h + pad)
+    H = pad * 2 + 34 + rows * (cell_h + pad) + 26      # 底部留一行提示
     canvas = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(canvas)
     draw.text((pad, pad), f"{name} · 角色语音（{len(lines)} 条）", font=f_title, fill=TITLE)
@@ -184,5 +184,8 @@ def render(out_path: str, hid: str, name: str, lines: list[dict]) -> str:
         if zh and ty + 16 <= y + cell_h - 4:
             draw.text((x + 8, ty), zh[:18], font=f_zh, fill=ACCENT)
 
+    # 底部提示：怎么听第 N 条（原来是单独发一条文字，主人要求只发图片）
+    draw.text((pad, H - 24), f"发 /app voice {name}-N 听第 N 条（例：{name}-1）",
+              font=f_zh, fill=MUTE)
     canvas.save(out_path, "PNG")
     return out_path

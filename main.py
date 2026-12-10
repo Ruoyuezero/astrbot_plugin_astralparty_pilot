@@ -997,8 +997,7 @@ class AstralPartyPilotPlugin(Star):
             os.close(fd)
             await asyncio.to_thread(VR.render, tmp, hid, name, lines)
             yield event.image_result(tmp)
-            yield event.plain_result(
-                f"发 /app voice {arg}-N 听第 N 条语音（例：{arg}-1）")
+            # 图片里已经有「发 /app voice <角色>-N」的提示，不再额外发文字
         except Exception as exc:      # noqa: BLE001
             logger.error(f"[星趴] 渲染角色语音失败：{exc}")
             yield event.plain_result(f"渲染语音清单出错了：{exc}")
