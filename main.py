@@ -155,6 +155,7 @@ HELP_SECTIONS = [
         ("/app in", "登录。已登录且登录票还在有效期时不重复发码"),
         ("/app in <手机号>", "不扫码：直接给手机发验证码，再发 /app in <6位验证码>"),
         ("/app in force", "强制重新登录（换号，或本地判断已失效时）"),
+        ("/app inpub <地址|off>", "临时把扫码登录页映射到公网（仅管理员，群里扫码时开、用完关）"),
         ("/app uid", "我的档案卡：用登录态查自己（uid 是指令名，不是游戏 UID）"),
         ("/app out", "退出登录，删掉本机保存的登录票"),
     ]),
@@ -169,7 +170,6 @@ APPA_SECTIONS = [
         ("/appa", "注入陪玩组件：dll / BepInEx 装进游戏根目录（游戏要关着）"),
         ("/appa rm", "撤回注入：按清单把注入的文件移走（先备份，清单外的一个不动）"),
         ("/appa sid", "列出本机所有登录票 sid（按账号区分，填 alt_sid 用）"),
-        ("/appa login public <地址>", "临时把扫码登录页映射到公网（群里要扫码时开，用完 /appa login public off 关）"),
         ("/appa rm backup", "清空 _pilot_backup 里的所有备份（只删备份，游戏目录其它位置不碰）"),
         ("/appa on", "全自动陪玩：出牌、技能、移动、战斗全交给 bot"),
         ("/appa off", "玩家自主操控：bot 只推建议，鼠标不碰"),
@@ -631,6 +631,35 @@ class AstralPartyPilotPlugin(Star):
                 "「/app me」已经并进 /appa 啦～\n"
                 "发 /appa：在局内出局内卡，不在局出档案卡（仅管理员可用）")
             return
+        if sub in ("inpub", "公网登录", "登录公网"):
+            # 公网扫码登录的临时开关（仅管理员）：/app inpub <地址> 开、off 关、不带参数查状态
+            if not self._is_admin(event):
+                yield event.plain_result(self._deny_text("/app inpub 公网登录页"))
+                return
+            parts = list(words[1:])
+            rest = " ".join(parts).strip()
+            if not rest:
+                cur = self._login_public_live
+                cfg = (self._conf_str("login_public", "") or "").strip()
+                state = ("临时开：" + cur) if cur else (
+                    "临时关" if cur == "" else f"按配置：{cfg or '未配（关）'}")
+                yield event.plain_result(
+                    f"公网登录页当前：{state}\n"
+                    "· /app inpub <公网IP或域名[:端口]>  临时打开（重启或 /app inpub off 关闭）\n"
+                    "· /app inpub off                    临时关闭\n"
+                    "打开期间任何拿到链接的人都能打开登录页，但登录要填自己的手机号 + 验证码；用完记得关。")
+                return
+            if rest.lower() in ("off", "关", "close", "0"):
+                self._login_public_live = ""
+                yield event.plain_result("公网登录页已临时关闭（/app in 恢复为只走配置/局域网）。")
+                return
+            self._login_public_live = rest
+            yield event.plain_result(
+                f"公网登录页已临时打开：{rest}\n"
+                "· 记得把路由器端口映射到这个端口（login_port，0 表示自动分配）\n"
+                "· 群里用完发 /app inpub off 关掉")
+            return
+
         if sub in ("in", "login", "登录", "登陆"):
             async for result in self._app_in(event, joined):
                 yield result
@@ -2320,34 +2349,6 @@ class AstralPartyPilotPlugin(Star):
             async for result in self._appa_help(event):
                 yield result
             return
-        # /appa login public <地址|off>：临时开关公网登录页（群里要用时开，用完关）
-        if sub in ("login", "登录", "公网"):
-            parts = list(words[1:])
-            if parts and parts[0].lower() in ("public", "公网"):
-                parts = parts[1:]
-            rest = " ".join(parts).strip()
-            if not rest:
-                cur = self._login_public_live
-                cfg = (self._conf_str("login_public", "") or "").strip()
-                state = ("临时开：" + cur) if cur else ("临时关" if cur == "" else f"按配置：{cfg or '未配（关）'}")
-                yield event.plain_result(
-                    f"公网登录页当前：{state}\n"
-                    "· /appa login public <公网IP或域名[:端口]>  临时打开（重启或 /appa login public off 关闭）\n"
-                    "· /appa login public off                    临时关闭\n"
-                    "· 打开期间任何拿到链接的人都能打开登录页，但登录要填自己的手机号 + 验证码；"
-                    "用完记得关。")
-                return
-            if rest.lower() in ("off", "关", "close", "0"):
-                self._login_public_live = ""
-                yield event.plain_result("公网登录页已临时关闭（/app in 恢复为只走配置/局域网）。")
-                return
-            self._login_public_live = rest
-            yield event.plain_result(
-                f"公网登录页已临时打开：{rest}\n"
-                "· 记得把路由器端口映射到这个端口（login_port，0 表示自动分配）\n"
-                "· 群里用完发 /appa login public off 关掉")
-            return
-
         if sub in ("me", "我", "自己", "局内", "局内卡", "状态"):
             async for result in self._appa_me(event):
                 yield result
