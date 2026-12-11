@@ -37,7 +37,6 @@ from .pkg import roomwatch as RW
 from .pkg import livecard as LC
 from .pkg import profilecache as PC
 from .pkg import account as ACC
-from .pkg import loginweb as LW
 from .pkg import feimo as FM
 from .pkg import coach as CO
 from .pkg import deploy as DEP
@@ -49,17 +48,6 @@ _LIVE_CACHE: dict[int, tuple[float, dict]] = {}
 # /app in 用手机号直接发码时的待验证状态：{qq: (手机号, 时间)}
 _LOGIN_PENDING: dict[str, tuple[str, float]] = {}
 
-
-def _make_qr(text: str, path: str) -> None:
-    """把登录链接画成二维码 PNG。qrcode 不可用时抛异常，调用方退回只发链接。"""
-    import qrcode
-
-    qr = qrcode.QRCode(border=3, box_size=9,
-                       error_correction=qrcode.constants.ERROR_CORRECT_M)
-    qr.add_data(text)
-    qr.make(fit=True)
-    img = qr.make_image(fill_color="#2b2724", back_color="#ffffff").convert("RGB")
-    img.save(path, "PNG")
 
 
 def _ago(sec: float) -> str:
@@ -152,10 +140,8 @@ HELP_SECTIONS = [
         ("/app <UID>", "查别人：在局里→局内进度卡，不在局→档案卡"),
     ]),
     ("🔐", "登录账号", [
-        ("/app in", "登录。已登录且登录票还在有效期时不重复发码"),
-        ("/app in <手机号>", "不扫码：直接给手机发验证码，再发 /app in <6位验证码>"),
+        ("/app in <手机号>", "登录（建议私聊）：先发手机号收验证码，再发 6 位验证码"),
         ("/app in force", "强制重新登录（换号，或本地判断已失效时）"),
-        ("/app inpub <地址|off>", "临时把扫码登录页映射到公网（仅管理员，群里扫码时开、用完关）"),
         ("/app uid", "我的档案卡：用登录态查自己（uid 是指令名，不是游戏 UID）"),
         ("/app out", "退出登录，删掉本机保存的登录票"),
     ]),
@@ -564,8 +550,6 @@ class AstralPartyPilotPlugin(Star):
         fam = CR.set_family(self._conf_str("card_font", ""))   # 卡面字体族（留空＝微软雅黑）
         logger.info(f"[星趴] 卡面字体：{fam}")
         self._push_task: asyncio.Task | None = None
-        # 公网登录页的临时开关：None=按配置；"" = 强制关；"host:port" = 临时开
-        self._login_public_live: str | None = None
         self._push_umo: str = ""
         self._push_seen: int = 0
         # /app load 的后台解包任务
@@ -631,35 +615,6 @@ class AstralPartyPilotPlugin(Star):
                 "「/app me」已经并进 /appa 啦～\n"
                 "发 /appa：在局内出局内卡，不在局出档案卡（仅管理员可用）")
             return
-        if sub in ("inpub", "公网登录", "登录公网"):
-            # 公网扫码登录的临时开关（仅管理员）：/app inpub <地址> 开、off 关、不带参数查状态
-            if not self._is_admin(event):
-                yield event.plain_result(self._deny_text("/app inpub 公网登录页"))
-                return
-            parts = list(words[1:])
-            rest = " ".join(parts).strip()
-            if not rest:
-                cur = self._login_public_live
-                cfg = (self._conf_str("login_public", "") or "").strip()
-                state = ("临时开：" + cur) if cur else (
-                    "临时关" if cur == "" else f"按配置：{cfg or '未配（关）'}")
-                yield event.plain_result(
-                    f"公网登录页当前：{state}\n"
-                    "· /app inpub <公网IP或域名[:端口]>  临时打开（重启或 /app inpub off 关闭）\n"
-                    "· /app inpub off                    临时关闭\n"
-                    "打开期间任何拿到链接的人都能打开登录页，但登录要填自己的手机号 + 验证码；用完记得关。")
-                return
-            if rest.lower() in ("off", "关", "close", "0"):
-                self._login_public_live = ""
-                yield event.plain_result("公网登录页已临时关闭（/app in 恢复为只走配置/局域网）。")
-                return
-            self._login_public_live = rest
-            yield event.plain_result(
-                f"公网登录页已临时打开：{rest}\n"
-                "· 记得把路由器端口映射到这个端口（login_port，0 表示自动分配）\n"
-                "· 群里用完发 /app inpub off 关掉")
-            return
-
         if sub in ("in", "login", "登录", "登陆"):
             async for result in self._app_in(event, joined):
                 yield result
@@ -1979,10 +1934,10 @@ class AstralPartyPilotPlugin(Star):
 
     # ---------------------------------------------------------- 登录 ----
     async def _app_in(self, event: AstrMessageEvent, joined: str = ""):
-        """登录账号：/app in 发二维码，扫码后用飞魔通行证的手机号+验证码登录。
+        """登录账号：/app in <11 位手机号> 发短信，再 /app in <6 位验证码> 完成登录。
 
-        也支持完全不扫码的兜底：/app in <11 位手机号> 发短信，
-        再 /app in <6 位验证码> 完成登录。登录票按 QQ 分开存在本机。
+        扫码登录（本地网页）已移除，避免把登录页暴露到局域网/公网。
+        登录票按 QQ 分开存在本机，建议私聊发送本指令。
 
         已经登录且登录票还在信任期内时**不重复发码**（换号走 /app out，
         或 /app in force 强制重登）。
@@ -2004,19 +1959,29 @@ class AstralPartyPilotPlugin(Star):
             if ok:
                 yield event.plain_result(
                     f"你现在登录的是：{ACC.describe(qq)}\n"
-                    "登录票已验证可用，不用重新扫码～\n"
+                    "登录票已验证可用，不用重新登录～\n"
                     "· 看自己的档案：/app uid\n"
-                    "· 换号：/app out 退出后再 /app in\n"
-                    "· 确实要重新登录：/app in force")
+                    "· 换号：/app out 退出后再 /app in <手机号>\n"
+                    "· 确实要重新登录：/app in force\n"
+                    "💬 提醒：/app in 建议私聊发送（会发短信、涉及账号信息）")
                 return
             logger.warning(f"[星趴] /app in 校验失败（{qq}）：{why}")
             ACC.clear(qq)                      # 清掉坏票，别再对外说「已登录」
             yield event.plain_result(
                 f"⚠️ 之前的登录票已经失效（{why}）。\n"
-                "已经帮你清掉了，重新发 /app in 扫码登录即可。")
+                "已经帮你清掉了。请私聊我重新登录：\n"
+                "· /app in <11 位手机号>  → 手机收验证码\n"
+                "· /app in <6 位验证码>   → 登录完成")
             return
 
         # 只有真要发码 / 登录时才探测客户端版本（要走 Steam 库扫描，别白跑）
+        if not arg:
+            yield event.plain_result(
+                "登录请私聊我发哦～这条指令会发短信、涉及账号，群里刷到会泄露信息。\n"
+                "· 私聊发：/app in <11 位手机号>   → 手机收验证码\n"
+                "· 再发：  /app in <6 位验证码>   → 登录完成\n"
+                "· 看自己档案：/app uid　· 退出：/app out　· 强制重登：/app in force")
+            return
         ver = self._conf_str("live_client_ver", "") or LV.client_ver()
 
         # ---- 兜底路径：QQ 里直接收码 ----
@@ -2065,73 +2030,9 @@ class AstralPartyPilotPlugin(Star):
                 "这个参数 bot 没看懂呢～\n"
                 "· 发 11 位手机号：/app in 13800138000（先发验证码）\n"
                 "· 收到短信后：/app in <6 位验证码>\n"
-                "· 什么都不带：/app in（发二维码，手机扫码登录）\n"
                 "· 已登录但要重登：/app in force")
             return
 
-        # ---- 主路径：二维码 + 手机网页登录 ----
-        rec = ACC.load(qq)
-        if rec:
-            yield event.plain_result(
-                f"你之前登录的是：{ACC.describe(qq)}（登录票可能已过期）\n"
-                "重新扫一次码吧～")
-
-        try:
-            port = int(self._conf_str("login_port", "0") or 0)
-        except ValueError:
-            port = 0
-        host = (self._conf_str("login_host", "") or "").strip()
-        # 默认只监听 127.0.0.1（手机扫不到，但端口不暴露给局域网）；
-        # 想在手机上扫码，需要显式打开 login_lan，这时才绑 0.0.0.0。
-        lan = self._conf_bool("login_lan", False)
-        # 公网映射：配了 login_public（公网 IP / 域名[:端口]）就绑 0.0.0.0，
-        # 二维码链接用这个公网地址拼 —— 配合路由器端口映射，任何人扫到都能打开。
-        public = (self._conf_str("login_public", "") or "").strip()
-        if self._login_public_live is not None:
-            public = self._login_public_live       # /appa login public 临时开关优先
-        try:
-            sess = await asyncio.to_thread(LW.new_session, qq, ver, port, host, lan, public)
-        except Exception as exc:  # noqa: BLE001
-            logger.error(f"[星趴] 登录网页启动失败：{exc}")
-            yield event.plain_result(
-                f"登录网页起不来：{exc}\n"
-                "可以改用不扫码的方式：/app in <11 位手机号>")
-            return
-
-        if not lan and not sess.get("public"):
-            # 只绑本机：二维码里是 127.0.0.1，手机扫了也打不开，索性不发图
-            yield event.plain_result(
-                "🔐 登录网页当前只监听本机（127.0.0.1），手机扫不到这张页面。\n"
-                f"要在这台机器上打开：{sess['url']}\n"
-                "· 想用手机扫码：到插件配置里打开「允许局域网扫码」（login_lan），再发一次 /app in\n"
-                "· 不想开：直接 /app in <11 位手机号> 收短信验证码登录，效果一样\n"
-                "登录票只保存在 bot 这台机器上，不会回显在聊天里。")
-            return
-
-        fd, tmp = tempfile.mkstemp(suffix=".png", prefix="app_login_")
-        os.close(fd)
-        qr_ok = True
-        try:
-            await asyncio.to_thread(_make_qr, sess["url"], tmp)
-        except Exception as exc:  # noqa: BLE001
-            qr_ok = False
-            logger.warning(f"[星趴] 二维码生成失败：{exc}")
-        if qr_ok:
-            yield event.image_result(tmp)
-        if sess.get("public"):
-            warn = ("⚠️ 公网模式（login_public 已配）：任何拿到链接的人都能打开登录页，"
-                    "登录仍要填自己的手机号 + 短信验证码，10 分钟后随会话失效；"
-                    "不用了就清空 login_public 并关掉端口映射。\n")
-        else:
-            warn = ("⚠️ 这次登录期间端口对局域网开放（手机扫码所需，10 分钟后随会话失效）；"
-                    "只想本机使用就把配置 login_lan 关掉。\n")
-        yield event.plain_result(
-            ("手机扫上面的二维码，" if qr_ok else "")
-            + "打开登录页 → 填手机号 → 收短信验证码 → 登录（10 分钟内有效）\n"
-            + f"链接：{sess['url']}\n"
-            + "登录票只保存在 bot 这台机器上，不会回显在聊天里。\n"
-            + warn
-            + "扫不开（手机和 bot 不在同一网络）就用：/app in <11 位手机号>")
 
     async def _app_login_profile(self, event: AstrMessageEvent):
         """查当前 QQ 绑定的账号档案：/app uid。
