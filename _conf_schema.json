@@ -65,6 +65,12 @@
         "description": "允许局域网扫码",
         "hint": "手机扫码时需要打开，10 分钟后随会话失效。"
       },
+      "login_public": {
+        "type": "string",
+        "default": "",
+        "description": "公网地址（映射到公网用，留空=关闭）",
+        "hint": "填公网 IP 或域名，可带端口，例如 1.2.3.4:8787 或 astral.example.com。填了之后登录页绑 0.0.0.0、二维码链接用这个地址拼，配合路由器端口映射，任何扫到的人都能打开（登录仍要自己的手机号+验证码）。不用时清空并把映射关掉。"
+      },
       "admin_qqs": {
         "type": "string",
         "default": "",

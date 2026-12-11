@@ -94,24 +94,34 @@ def session(token: str) -> dict | None:
 
 
 def new_session(qq, ver: str = "", port: int = 0, host: str = "",
-                lan: bool = False) -> dict:
-    """开一个登录会话，返回 {token, url, port, ip, lan}。
+                lan: bool = False, public_base: str = "") -> dict:
+    """开一个登录会话，返回 {token, url, port, ip, lan, public}。
 
     lan=False（默认）只监听 127.0.0.1：更安全，但手机扫不到，链接得在 bot 本机打开；
-    lan=True 才监听 0.0.0.0，手机可扫码（仅限局域网，别映射公网）。
+    lan=True 才监听 0.0.0.0，手机可扫码（仅限局域网）。
+    public_base 非空时（主人显式配了「公网地址」）：同样绑 0.0.0.0，
+    但二维码链接用这个公网地址拼，配合路由器端口映射，任何扫到的人都能打开。
     """
     global _VER
     _VER = ver or _VER
-    start(port, lan)
+    public_base = (public_base or "").strip().rstrip("/")
+    bind_lan = bool(lan) or bool(public_base)
+    start(port, bind_lan)
     token = secrets.token_urlsafe(16)
     with _LOCK:
         _SESS[token] = {
             "qq": str(qq), "at": time.time(), "status": "pending",
             "msg": "", "tel": "", "sent_at": 0.0, "fails": 0,
         }
-    ip = (host or "").strip() or (lan_ip() if lan else "127.0.0.1")
-    return {"token": token, "ip": ip, "port": _BOUND_PORT, "lan": bool(lan),
-            "url": "http://%s:%d/astral/login?t=%s" % (ip, _BOUND_PORT, token)}
+    if public_base:
+        base = public_base if "://" in public_base else "http://" + public_base
+        url = "%s/astral/login?t=%s" % (base, token)
+        ip = base.split("://", 1)[-1]
+    else:
+        ip = (host or "").strip() or (lan_ip() if bind_lan else "127.0.0.1")
+        url = "http://%s:%d/astral/login?t=%s" % (ip, _BOUND_PORT, token)
+    return {"token": token, "ip": ip, "port": _BOUND_PORT, "lan": bind_lan,
+            "public": bool(public_base), "url": url}
 
 
 def _set(token: str, **kw) -> None:
